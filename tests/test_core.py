@@ -78,3 +78,31 @@ def test_ophanic_map_sees_a_small_dark_shape_a_region_average_hides():
     assert "█" in m and m.splitlines()[0].startswith("┌ ◆Canvas 480x240")
     # the 4x4 region read barely moves: the region holding it stays "light-ish"
     assert describe(im)["regions"]["r2c3"]["value"] > 60
+
+
+def test_cortex_sees_the_tree_and_says_what_changed():
+    from apelles import cortex
+    before = Image.new("RGB", (320, 240), (160, 190, 220))
+    before.paste((75, 107, 48), (0, 150, 320, 240))           # ground
+    after = before.copy()
+    after.paste((40, 70, 30), (180, 80, 240, 150))            # a dark crown
+    prev = cortex.perceive(before)
+    rd = cortex.perceive(after, previous=prev)
+    crown = [s for s in rd.shapes if s.value <= 2]
+    assert len(crown) == 1
+    x0, y0, x1, y1 = crown[0].box
+    assert abs(x0 - 180) <= 10 and abs(y1 - 150) <= 10
+    ground = [s for s in rd.shapes if s.value == 3 and s.share > 0.2][0]
+    assert ground.letter == [s for s in prev.shapes if s.value == 3][0].letter   # stable slug
+    text = cortex.render(rd, previous=prev)
+    assert "@value" in text and "@scene" in text and "@alerts" in text and "new shape" in text
+    assert "touch at value" in text                            # crown vs ground: one shape from a distance
+
+
+def test_expand_drills_into_a_shape():
+    from apelles import cortex
+    im = Image.new("RGB", (320, 240), (230, 230, 230))
+    im.paste((20, 20, 20), (100, 60, 200, 180))
+    rd = cortex.perceive(im)
+    dark = [s for s in rd.shapes if s.value == 0][0]
+    assert f"# expand {dark.letter}" in cortex.expand(im, dark.letter, rd)

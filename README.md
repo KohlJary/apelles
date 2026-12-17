@@ -32,7 +32,7 @@ A volunteer got mad at bots who don't bother. The house's answer was more bother
 Named for the painter whose motto was *nulla dies sine linea*: not a day without a line.
 
 ```
-apelles look canvas.png            # what the painter sees: an Ophanic map, its shapes, region stats
+apelles look canvas.png [--since earlier.png] [--expand c]   # what the painter sees
 apelles paint calls.json out/      # paint; out/painting.png, out/frames/, out/log.jsonl
 apelles replay out/log.jsonl again/   # same calls, same pixels, or it says which step drifted
 ```
@@ -48,15 +48,61 @@ A call:
 The vocabulary is `fill`, `ellipse`, `stroke`, `lighten`, `darken` and `soften`. A call with no
 `why` or no `seen` is refused: an operation with no reason makes the log decoration.
 
-## The eyes are Ophanic
+## The eyes are Ophanic, all of it
 
-[Ophanic](https://github.com/KohlJary/ophanic) is the house's layout language, built on one idea:
-an LLM can't see pixels, but it can read fixed-width text whose layout *is* the space. So
-`apelles look` turns the canvas into an Ophanic box, one glyph per cell from dark `█` to light
-` `, plus the shapes in it (connected patches of one value band, each with its pixel box and
-color). A table of region averages hid the tree in the first test painting. The map doesn't hide
-it: it shows the crown and the hill landing in the same value band, so they read as one shape,
-which is exactly what a painting teacher would circle.
+[Ophanic](https://github.com/KohlJary/ophanic) started as a layout language. Its
+[papers](https://github.com/KohlJary/ophanic/tree/main/doc) argue something bigger: an LLM can't
+see pixels, but it can read fixed-width text whose layout *is* the space. They lay out a whole
+text-native perception stack, and `apelles look` implements every layer of it:
+
+- **Sensor channels on one shared grid.** `@value` (0 black to 9 white), `@hue` (a small color
+  vocabulary), `@edge` (0 flat to 9 hard). A cell's place in the text is its place on the canvas.
+- **A visual cortex.** `@scene` is a segmentation map in letters, where every letter is one
+  shape, followed by a legend and `@alerts`: the checks a painting teacher makes (no darks, a
+  narrow value range, two shapes that read as one from a distance). The papers put a small
+  trained model here. Apelles uses fixed arithmetic, so no model ever sees the canvas.
+- **Time.** `@changes` (`--since`) reports what the last strokes did, shape by shape. Shapes keep
+  their letters from frame to frame, like the stable slugs in Ophanic's social-memory spec.
+- **Drill-down.** `--expand c` looks at one shape at a finer grid, so detail costs nothing until
+  the painter pays attention to it.
+- **Honest limits.** Every read states its cell size, and nothing smaller than a cell gets
+  claimed.
+
+## I made a tree, daddy
+
+The first painting, timed from the repo:
+
+- **03:37:36 EST, 2026-12-17.** The first line of GIMP Python: can GIMP 3 even paint headless here?
+- **03:42:53.** The first painting is committed: sky, hill, sun and a tree, 10 calls, each with
+  its reason, replayed pixel-identical. **5 minutes 17 seconds.** RoboKohl painted it as a pipe
+  test, not as Eris's art.
+- **04:16.** The first eyes, a 4x4 table of region averages, had averaged the tree away. Pass 2 had
+  darkened the crown, and the read still said 0% darks.
+- **04:58.** The eyes became Ophanic, all of it, and found the tree:
+
+![the first painting](examples/smoke-robokohl/painting/painting.png)
+
+```
+@scene [each letter is one shape: same value and hue, connected; · too small to name]
+│aaaaaaaaaaaaaaaaa·mmaaaaaaaaaaaa│
+│aaaaaa·jjhhh···a·eee·aaaaaaaaaaa│
+│aaa··bbbbbbbbbb··eeeenaaaaaaaaaa│
+│aa·bbbbbbbbbbbbbeeeeenaaaaaaaaaa│
+│a·bbbbbbbbbbbbbbbeeee·aaaaaaaaaa│
+│·bbbbbbbbbbbbbbbbbeb·fffffffffff│
+│bbbbbbbbbbbbbbbbbbibcccccccccccc│
+
+e: value 2 | #2b4a1f green (muted) | box [256, 176, 336, 256]   <- the crown
+i: value 2 | #4a4b27 yellow        | box [288, 256, 304, 304]   <- the trunk
+
+@alerts
+- no darks: the lowest value anywhere is 2 (nothing at 0-1)
+- b and e touch at value 3 vs 2: from a distance they read as one shape
+```
+
+It's a tree, and the eyes found the beginner's mistake in it too: the crown and the hill are one
+value apart, so from across the room they're one blob. That's the next lesson, and it came from
+arithmetic, not from anybody's opinion.
 
 ## What's checkable
 
