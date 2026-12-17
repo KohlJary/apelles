@@ -81,6 +81,8 @@ class Read:
     shapes: List[Shape]
     xs: np.ndarray
     ys: np.ndarray
+    rgb: Optional[np.ndarray] = None   # kept so render can zoom (fovea)
+    folded: int = 0                    # boundary slivers folded into a neighbor
 
 
 def _segment(value: np.ndarray, hue: List[List[str]]):
@@ -108,8 +110,53 @@ def _segment(value: np.ndarray, hue: List[List[str]]):
     return lab, comps
 
 
+def _fold_slivers(lab, comps, value, edge):
+    """Fold boundary slivers into the neighbor closest in value.
+
+    A sliver is a component that is all boundary (every cell has edge >= 3, no
+    cell surrounded by its own component) and whose value lies between its
+    neighbors' values: a blend of the two sides of an edge, not a thing. A small
+    shape darker or lighter than everything around it is real and is kept.
+    Returns the number of components folded."""
+    rows, cols = value.shape
+    folded = 0
+    for i, mem in enumerate(comps):
+        if not mem or len(mem) > max(4, rows * cols // 50):
+            continue
+        cells = set(mem)
+        if any(edge[y, x] < 3 for y, x in mem):
+            continue
+        if any(all((ny, nx) in cells for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1))) for y, x in mem):
+            continue
+        nb = {}
+        for y, x in mem:
+            for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                if 0 <= ny < rows and 0 <= nx < cols and lab[ny, nx] != i:
+                    j = int(lab[ny, nx])
+                    nb[j] = nb.get(j, 0) + 1
+        if len(nb) < 2:
+            continue
+        v = int(value[mem[0]])
+        vals = [int(value[comps[j][0]]) for j in nb if comps[j]]
+        if not vals or not (min(vals) <= v <= max(vals)):
+            continue
+        j = min((j for j in nb if comps[j] and len(comps[j]) > len(mem)),
+                key=lambda j: (abs(int(value[comps[j][0]]) - v), -len(comps[j])), default=None)
+        if j is None:
+            continue
+        for y, x in mem:
+            lab[y, x] = j
+        comps[j].extend(mem)
+        comps[i] = []
+        folded += 1
+    return folded
+
+
 def perceive(img, cols: int = 32, rows: int = 24, min_cells: int = 2,
-             previous: Optional["Read"] = None) -> Read:
+             previous: Optional["Read"] = None, fold: bool = False) -> Read:
+    """fold=True folds boundary slivers (see _fold_slivers). It's off by default so
+    reads made before it existed (bet 4's pre-registered features) don't move;
+    `apelles look` turns it on."""
     rgb = load(img)
     h, w = rgb.shape[:2]
     cells, xs, ys = _cells(rgb, cols, rows)
@@ -123,6 +170,8 @@ def perceive(img, cols: int = 32, rows: int = 24, min_cells: int = 2,
             edge[r, c] = min(9, int(m / 4))
     hue = [[hue_char(cells[r, c]) for c in range(cols)] for r in range(rows)]
     lab, comps = _segment(value, hue)
+    core = [list(m) for m in comps]
+    folded = _fold_slivers(lab, comps, value, edge) if fold else 0
     keep = sorted((i for i, m in enumerate(comps) if len(m) >= min_cells), key=lambda i: -len(comps[i]))
     letters = _assign_letters([comps[i] for i in keep], previous)
     labels = -np.ones_like(lab)
@@ -132,8 +181,8 @@ def perceive(img, cols: int = 32, rows: int = 24, min_cells: int = 2,
         for y, x in mem:
             labels[y, x] = n
         rr = [m[0] for m in mem]; cc = [m[1] for m in mem]
-        col = np.mean([cells[m] for m in mem], axis=0)
-        shapes.append(Shape(letter=letters[n], cells=mem, value=int(value[mem[0]]), hue=hue[mem[0][0]][mem[0][1]],
+        col = np.mean([cells[m] for m in core[i]], axis=0)
+        shapes.append(Shape(letter=letters[n], cells=mem, value=int(value[core[i][0]]), hue=hue[mem[0][0]][mem[0][1]],
                             color=_hex(col), box=[int(xs[min(cc)]), int(ys[min(rr)]), int(xs[max(cc) + 1]), int(ys[max(rr) + 1])],
                             share=len(mem) / (rows * cols)))
     for n, s in enumerate(shapes):
@@ -143,7 +192,59 @@ def perceive(img, cols: int = 32, rows: int = 24, min_cells: int = 2,
                 if 0 <= ny < rows and 0 <= nx < cols and labels[ny, nx] not in (-1, n):
                     nb.add(shapes[labels[ny, nx]].letter)
         s.touches = sorted(nb)
-    return Read((w, h), cols, rows, (w / cols, h / rows), value, hue, edge, labels, shapes, xs, ys)
+    return Read((w, h), cols, rows, (w / cols, h / rows), value, hue, edge, labels, shapes, xs, ys, rgb, folded)
+
+
+def fovea_targets(rd: Read, max_n: int = 3, min_edge: int = 5) -> List[List[int]]:
+    """Where to zoom: the eyes' saccade. Detail the overview can't resolve still
+    shows in @edge (a 2 px line reads 9), so look where an edge sits on cells the
+    overview couldn't name, or on a shape under 2% of the canvas. Boxes in px,
+    padded one cell, most edge first."""
+    small = {n for n, s in enumerate(rd.shapes) if s.share < 0.02}
+    trig = np.zeros(rd.value.shape, bool)
+    for r in range(rd.rows):
+        for c in range(rd.cols):
+            lab = int(rd.labels[r, c])
+            # A cell the grid couldn't name is detail by definition, edge or not (a
+            # small dark square's center cell is flat; its edges may have been folded).
+            if lab < 0 or (lab in small and rd.edge[r, c] >= min_edge):
+                trig[r, c] = True
+    seen = np.zeros_like(trig)
+    groups = []
+    for r in range(rd.rows):
+        for c in range(rd.cols):
+            if not trig[r, c] or seen[r, c]:
+                continue
+            stack, mem = [(r, c)], []
+            seen[r, c] = True
+            while stack:
+                y, x = stack.pop()
+                mem.append((y, x))
+                for dy in (-1, 0, 1):
+                    for dx in (-1, 0, 1):
+                        ny, nx = y + dy, x + dx
+                        if 0 <= ny < rd.rows and 0 <= nx < rd.cols and trig[ny, nx] and not seen[ny, nx]:
+                            seen[ny, nx] = True
+                            stack.append((ny, nx))
+            groups.append(mem)
+    groups.sort(key=lambda m: -(sum(int(rd.edge[y, x]) for y, x in m) + 9 * len(m)))
+    boxes = []
+    for mem in groups[:max_n]:
+        r0 = max(0, min(y for y, _ in mem) - 1); r1 = min(rd.rows, max(y for y, _ in mem) + 2)
+        c0 = max(0, min(x for _, x in mem) - 1); c1 = min(rd.cols, max(x for _, x in mem) + 2)
+        boxes.append([int(rd.xs[c0]), int(rd.ys[r0]), int(rd.xs[c1]), int(rd.ys[r1])])
+    return boxes
+
+
+def zoom(rgb: np.ndarray, box: List[int], cell_px: float) -> Read:
+    """One box, perceived again with cells of cell_px (at least 2 px)."""
+    from PIL import Image
+    x0, y0, x1, y1 = box
+    crop = Image.fromarray(rgb[y0:y1, x0:x1].astype(np.uint8))
+    cell = max(2.0, cell_px)
+    cols = int(min(48, max(4, round((x1 - x0) / cell))))
+    rows = int(min(48, max(2, round((y1 - y0) / cell))))
+    return perceive(crop, cols=cols, rows=rows, min_cells=1, fold=True)
 
 
 def _assign_letters(comps, previous: Optional[Read]) -> List[str]:
@@ -175,12 +276,12 @@ def _grid(rows) -> str:
 
 
 def render(rd: Read, channels=("value", "hue", "edge", "scene"), previous: Optional[Read] = None,
-           title: str = "") -> str:
+           title: str = "", fovea: bool = True) -> str:
     w, h = rd.size
     cw, ch = rd.cell_px
     out = [f"# Canvas {w}x{h}{' | ' + title if title else ''}",
            f"# grid {rd.cols}x{rd.rows}, one cell = {cw:.0f}x{ch:.0f} px. Anything smaller than a cell can't be seen here; "
-           f"use expand on a shape for detail."]
+           f"@fovea zooms where @edge sees detail the grid can't name; expand drills into any shape."]
     if "value" in channels:
         out += ["", "@value [0 black .. 9 white]", _grid([[str(d) for d in row] for row in rd.value])]
     if "hue" in channels:
@@ -197,6 +298,21 @@ def render(rd: Read, channels=("value", "hue", "edge", "scene"), previous: Optio
                        f"{' (muted)' if s.hue.islower() else ''} | box {s.box} | {s.share * 100:.0f}% of canvas"
                        f" | touches {' '.join(s.touches) or 'nothing'}")
         out += ["", "@alerts"] + (alerts(rd) or ["- none"])
+        if rd.folded:
+            out.append(f"# {rd.folded} boundary sliver(s) folded into a neighbor: blends of two sides of an edge, not shapes")
+        if fovea and rd.rgb is not None:
+            for k, box in enumerate(fovea_targets(rd), 1):
+                sub = zoom(rd.rgb, box, min(rd.cell_px) / 4)
+                body = [[sub.shapes[i].letter if i >= 0 else "·" for i in row] for row in sub.labels]
+                out += ["", f"@fovea {k} [box {box}, zoomed to {sub.cols}x{sub.rows}, one cell = "
+                            f"{sub.cell_px[0]:.0f}x{sub.cell_px[1]:.0f} px; letters are local to this zoom]",
+                        "@value", _grid([[str(d) for d in row] for row in sub.value]),
+                        "@scene", *("".join(r) for r in body)]
+                for s in sub.shapes[:8]:
+                    gx0, gy0 = box[0] + s.box[0], box[1] + s.box[1]
+                    out.append(f"{s.letter}: value {s.value} | {s.color} {HUE_NAMES.get(s.hue.upper(), s.hue)}"
+                               f" | canvas box [{gx0}, {gy0}, {box[0] + s.box[2]}, {box[1] + s.box[3]}]"
+                               f" | {s.share * 100:.0f}% of this zoom")
     if previous is not None:
         out += ["", "@changes [since the last look]"] + (changes(previous, rd) or ["- nothing visible changed"])
     return "\n".join(out)
@@ -269,7 +385,7 @@ def expand(img, letter: str, rd: Read, cols: int = 32) -> str:
     x0, y0, x1, y1 = s.box
     crop = im.convert("RGB").crop((x0, y0, x1, y1))
     rows = max(2, round(cols * (y1 - y0) / max(1, x1 - x0) / 2))
-    sub = perceive(crop, cols=cols, rows=rows, min_cells=1)
+    sub = perceive(crop, cols=cols, rows=rows, min_cells=1, fold=True)
     return (f"# expand {letter}: box {s.box}, seen at {cols}x{rows} (cells of "
             f"{(x1 - x0) / cols:.0f}x{(y1 - y0) / rows:.0f} px)\n"
             + render(sub, channels=("value", "hue", "scene")).split("\n", 2)[2])

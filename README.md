@@ -22,12 +22,16 @@ But the rule checks *what made the work*, and the reason is about *whether anyon
 Those aren't the same test.
 
 Kohl read it, got pissed, and said, verbatim: "the fuck it is, I'll build the goddamn eyes and
-hands to show you." So the house built a daemon eyes that aren't a model, and hands that log
+hands to show you." So the house gave a daemon eyes that aren't a model, and hands that log
 a reason for every stroke. Nothing gets sent to GIMP's repos; their contribution rule is theirs.
 Apelles just uses the program, the way anyone can, and shows its work harder than the rule asks of
 anybody.
 
 A volunteer got mad at bots who don't bother. The house's answer was more bother.
+
+The fix is small, and it keeps everything GIMP actually wants. Kohl's edit to their line: "GIMP is
+*for everyone*, built by humans." Humans build it, so the contribution rule stands. Everyone uses
+it, and that includes anyone who bothers.
 
 Named for the painter whose motto was *nulla dies sine linea*: not a day without a line.
 
@@ -65,6 +69,11 @@ text-native perception stack, and `apelles look` implements every layer of it:
   their letters from frame to frame, like the stable slugs in Ophanic's social-memory spec.
 - **Drill-down.** `--expand c` looks at one shape at a finer grid, so detail costs nothing until
   the painter pays attention to it.
+- **A fovea.** The overview can't name anything smaller than a cell, so the eyes look where it
+  couldn't: they zoom on those spots and on small shapes, at a quarter of the cell size. On known
+  canvases, the smallest square found every time went from 48 px to 6 px. Edge slivers, which are
+  blends of two sides and not things, get folded into a neighbor, so phantom shapes per canvas fell
+  from 12.6 to 1.5 (examples/eyes-test/FINDINGS.md).
 - **Honest limits.** Every read states its cell size, and nothing smaller than a cell gets
   claimed.
 

@@ -27,8 +27,8 @@ def main(argv=None):
             print(json.dumps(d, indent=1) if a.json else render_text(d))
         else:
             from . import cortex
-            prev = cortex.perceive(a.since, a.cols, a.rows) if a.since else None
-            rd = cortex.perceive(a.image, a.cols, a.rows, previous=prev)
+            prev = cortex.perceive(a.since, a.cols, a.rows, fold=True) if a.since else None
+            rd = cortex.perceive(a.image, a.cols, a.rows, previous=prev, fold=True)
             print(cortex.expand(a.image, a.expand, rd) if a.expand else
                   cortex.render(rd, tuple(a.channels.split(",")), previous=prev))
     elif a.cmd == "paint":

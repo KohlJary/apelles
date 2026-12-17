@@ -17,3 +17,19 @@ Read with REPORT.md, which `python -m apelles.eyes_test` writes. It covers 24 ca
 **What would fix the worst of it (not done here):**
 - Drop shapes whose cells all sit on a boundary, or fold them into the neighbor they're closest to in value. That cuts the phantom slivers.
 - Default to 64x48 when a canvas has detail under three cells, or have `expand` run on any shape under 2% of the canvas.
+
+## Later the same day: the zoom (fovea) and sliver folding
+
+Both fixes above are now in `cortex.py`, and `apelles look` uses them. Measured with the same 24 canvases and the same square probes. The script is the eyes test's own definitions, with folding on:
+
+| | before | after |
+|---|---|---|
+| extra (phantom) shapes per canvas, 32x24 | 12.58 | 1.46 |
+| smallest dark square found every time, 32x24 | 48 px | 6 px (overview or fovea) |
+| smallest dark square found every time, 64x48 | 24 px | 4 px (overview or fovea) |
+
+**Folding:** a component that is all boundary, has no interior cell, and has a value *between* its neighbors' is a blend of two sides of an edge, so it's folded into the closest neighbor. A small shape darker or lighter than everything around it isn't a blend and stays.
+
+**Fovea:** the eyes' saccade. Cells the overview couldn't name, plus small shapes with an edge on them, get grouped. The three biggest groups are perceived again at a quarter of the cell size and printed under `@fovea`. The first version only triggered on edges. It missed mid-size squares (32 px found 75% of the time), because folding had handed the square's edge cells to the ground. Unnamed cells trigger now, edge or not.
+
+`perceive()` still defaults to `fold=False`, so bet 4's pre-registered features read exactly as they did when it was registered. A 4 px square on 4 px zoom cells is still a coin flip: that's the zoom's own grid limit, and it would take a second zoom.

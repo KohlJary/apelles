@@ -106,3 +106,32 @@ def test_expand_drills_into_a_shape():
     rd = cortex.perceive(im)
     dark = [s for s in rd.shapes if s.value == 0][0]
     assert f"# expand {dark.letter}" in cortex.expand(im, dark.letter, rd)
+
+
+def test_fovea_finds_what_the_grid_cant():
+    """A 10 px dark square on a 512x384 canvas is under one 16 px cell: the overview
+    can't name it, the fovea zooms there and does."""
+    from PIL import Image, ImageDraw
+    from apelles.cortex import perceive, fovea_targets, zoom
+    im = Image.new("RGB", (512, 384), (220, 220, 220))
+    ImageDraw.Draw(im).rectangle([203, 141, 212, 150], fill=(30, 30, 30))
+    rd = perceive(im, 32, 24, fold=True)
+    assert not any(s.value <= 3 for s in rd.shapes)
+    boxes = fovea_targets(rd)
+    assert boxes
+    b = boxes[0]
+    assert b[0] <= 203 and b[2] >= 213 and b[1] <= 141 and b[3] >= 151
+    sub = zoom(rd.rgb, b, min(rd.cell_px) / 4)
+    assert any(s.value <= 2 for s in sub.shapes)
+
+
+def test_fold_drops_boundary_slivers_keeps_small_real_shapes():
+    from PIL import Image, ImageDraw
+    from apelles.cortex import perceive
+    im = Image.new("RGB", (512, 384), (220, 220, 220))
+    d = ImageDraw.Draw(im)
+    d.rectangle([37, 29, 301, 251], fill=(60, 60, 140))      # edges off the cell grid
+    d.rectangle([400, 300, 431, 331], fill=(10, 10, 10))      # small and darker than all around
+    raw, folded = perceive(im, 32, 24), perceive(im, 32, 24, fold=True)
+    assert folded.folded > 0 and len(folded.shapes) < len(raw.shapes)
+    assert any(s.value == 0 and s.box[0] >= 384 for s in folded.shapes)
