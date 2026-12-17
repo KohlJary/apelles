@@ -1,0 +1,127 @@
+[
+ {
+  "do": "fill",
+  "rect": [
+   0,
+   0,
+   512,
+   250
+  ],
+  "color": "#9fc0e0",
+  "why": "block in the sky first, the biggest shape",
+  "seen": "blank canvas, value 100 everywhere"
+ },
+ {
+  "do": "fill",
+  "rect": [
+   0,
+   250,
+   512,
+   384
+  ],
+  "color": "#5a7a3a",
+  "why": "ground below the horizon, set a bit under the middle",
+  "seen": "rows r1-r3 now sky blue, r4 still white"
+ },
+ {
+  "do": "ellipse",
+  "rect": [
+   -120,
+   180,
+   330,
+   420
+  ],
+  "color": "#4b6b30",
+  "why": "a hill on the left to break the flat horizon",
+  "seen": "horizon at y=250 runs straight across all four columns"
+ },
+ {
+  "do": "ellipse",
+  "rect": [
+   390,
+   40,
+   450,
+   100
+  ],
+  "color": "#f4e3a0",
+  "why": "a sun up in the right to balance the hill's weight on the left",
+  "seen": "r1c4 is plain sky, nothing to look at"
+ },
+ {
+  "do": "stroke",
+  "points": [
+   [
+    300,
+    300
+   ],
+   [
+    302,
+    230
+   ]
+  ],
+  "size": 10,
+  "color": "#4a3020",
+  "why": "a tree trunk on the ground, right of center",
+  "seen": "r3c3 and r4c3 empty"
+ },
+ {
+  "do": "ellipse",
+  "rect": [
+   262,
+   170,
+   342,
+   250
+  ],
+  "color": "#2e5020",
+  "why": "the tree's crown",
+  "seen": "trunk top at y=230 with nothing on it"
+ },
+ {
+  "do": "darken",
+  "rect": [
+   262,
+   170,
+   342,
+   250
+  ],
+  "amount": 45,
+  "why": "the painting has no darks at all, and the tree melts into the hill",
+  "seen": "pass 1 read: dark band 0%; r3c3 value 43.0 vs hill r3c2 37.7"
+ },
+ {
+  "do": "ellipse",
+  "rect": [
+   392,
+   42,
+   448,
+   98
+  ],
+  "color": "#fff8dc",
+  "why": "the sun doesn't register; push it toward white",
+  "seen": "pass 1 read: r1c4 value 76.8 vs sky 73.4, only 3.4 apart"
+ },
+ {
+  "do": "darken",
+  "rect": [
+   0,
+   0,
+   512,
+   60
+  ],
+  "amount": 20,
+  "why": "darken the top of the sky so the light gathers lower down and around the sun",
+  "seen": "pass 1 read: r1c1-r1c3 flat at 73.4, spread 0.0"
+ },
+ {
+  "do": "soften",
+  "rect": [
+   0,
+   240,
+   512,
+   262
+  ],
+  "radius": 3,
+  "why": "the horizon is a ruler line; lose a little of the edge",
+  "seen": "pass 1 read: r4c4 edge 0.0 but the horizon is a hard step from 73 to 43"
+ }
+]

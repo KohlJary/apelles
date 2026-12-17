@@ -1,0 +1,65 @@
+import shutil
+import pytest
+from PIL import Image
+
+from apelles.read import describe, region_box
+from apelles.translate import translate, CallError
+from apelles import session
+
+WHY = {"why": "test", "seen": "test reading"}
+
+
+def test_read_knows_a_known_canvas():
+    im = Image.new("RGB", (40, 40), (255, 255, 255))
+    im.paste((0, 0, 0), (0, 0, 20, 20))
+    d = describe(im, grid=2)
+    assert d["regions"]["r1c1"]["value"] == 0.0 and d["regions"]["r1c1"]["color"] == "#000000"
+    assert d["regions"]["r2c2"]["value"] == 100.0
+    assert d["darkest"] == "r1c1"
+    assert d["value_bands"]["dark"] == 0.25 and d["value_bands"]["light"] == 0.75
+
+
+def test_read_is_deterministic():
+    im = Image.effect_noise((64, 48), 40).convert("RGB")
+    assert describe(im) == describe(im)
+
+
+def test_region_box():
+    assert region_box("r1c1", 100, 80, 4) == (0, 0, 25, 20)
+    assert region_box("r4c4", 100, 80, 4) == (75, 60, 100, 80)
+    with pytest.raises(ValueError):
+        region_box("r5c1", 100, 80, 4)
+
+
+def test_every_call_needs_a_why_and_a_reading():
+    with pytest.raises(CallError):
+        translate({"do": "fill", "region": "r1c1", "color": "#000000", "seen": "x"}, (100, 100))
+    with pytest.raises(CallError):
+        translate({"do": "fill", "region": "r1c1", "color": "#000000", "why": "x"}, (100, 100))
+
+
+def test_translator_is_fixed_and_named():
+    fn, prims = translate({"do": "darken", "region": "r1c1", "amount": 20, **WHY}, (100, 100))
+    assert fn == "translate.darken"
+    assert ("shift_value", -20.0) in prims
+    with pytest.raises(CallError):
+        translate({"do": "make it pretty", **WHY}, (100, 100))
+
+
+needs_gimp = pytest.mark.skipif(not shutil.which("gimp-console-3.0"), reason="GIMP 3 not installed")
+
+
+@needs_gimp
+def test_paint_log_and_replay(tmp_path):
+    calls = [{"do": "fill", "region": "r1c1", "color": "#203060", **WHY},
+             {"do": "stroke", "points": [[5, 70], [90, 10]], "size": 6, "color": "#a02020", **WHY},
+             {"do": "soften", "region": "r1c2", "radius": 3, **WHY},
+             {"do": "lighten", "rect": [0, 50, 100, 80], "amount": 30, **WHY}]
+    out = session.paint(calls, tmp_path / "a", size=(100, 80), ground="#e0d0b0", painter="test")
+    d = describe(out)
+    assert d["regions"]["r1c1"]["color"] == "#203060"
+    head, steps = session.read_log(tmp_path / "a" / "log.jsonl")
+    assert len(steps) == 4 and all(s["why"] and s["seen"] and s["translator"] for s in steps)
+    assert (tmp_path / "a" / "frames" / "0004.png").exists()
+    r = session.replay(tmp_path / "a" / "log.jsonl", tmp_path / "b")
+    assert r["identical"], r
