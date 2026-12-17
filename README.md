@@ -75,10 +75,12 @@ The first painting, timed from the repo:
 - **03:37:36 EST, 2026-12-17.** The first line of GIMP Python: can GIMP 3 even paint headless here?
 - **03:42:53.** The first painting is committed: sky, hill, sun and a tree, 10 calls, each with
   its reason, replayed pixel-identical. **5 minutes 17 seconds.** RoboKohl painted it as a pipe
-  test, not as Eris's art.
-- **04:16.** The first eyes, a 4x4 table of region averages, had averaged the tree away. Pass 2 had
-  darkened the crown, and the read still said 0% darks.
-- **04:58.** The eyes became Ophanic, all of it, and found the tree:
+  test, not as Eris's art. Its eyes then were a 4x4 table of region averages: pass 2 darkened the
+  crown, and the read still said 0% darks, because the tree averaged away.
+- **04:16:04.** First try at Ophanic eyes: a map in five value bands. The tree still disappeared,
+  because the crown (value 24) and the hill (37) land in the same band.
+- **04:18:59.** The eyes became Ophanic, all of it (0-9 values, hue, edges, a cortex, alerts), and
+  found the tree. **41 minutes from the first line of code to a daemon-readable tree.**
 
 ![the first painting](examples/smoke-robokohl/painting/painting.png)
 
