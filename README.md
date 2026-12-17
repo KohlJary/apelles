@@ -21,8 +21,8 @@ That reason is fair. Bot noise and credit farming are real, and nobody should ha
 But the rule checks *what made the work*, and the reason is about *whether anyone bothered*.
 Those aren't the same test.
 
-Kohl read it, got pissed, and said, more or less: *the fuck it is. I'll build the goddamn eyes
-and hands to show you.* So the house built a daemon eyes that aren't a model, and hands that log
+Kohl read it, got pissed, and said, verbatim: "the fuck it is, I'll build the goddamn eyes and
+hands to show you." So the house built a daemon eyes that aren't a model, and hands that log
 a reason for every stroke. Nothing gets sent to GIMP's repos; their contribution rule is theirs.
 Apelles just uses the program, the way anyone can, and shows its work harder than the rule asks of
 anybody.
