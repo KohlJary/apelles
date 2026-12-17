@@ -13,7 +13,7 @@ Bet 4 (docs/bet4-prereg.md) is the test of that.
 |---|---|---|---|---|
 | 1 | value scale (`--mode grays`, `hues`) | value is independent of hue | each swatch's mean value against its band | built |
 | 2 | equal value (`--mode equal`) | the eye lies about yellow: make ten pigments one value | band hits, plus the spread (the squint test: under 10) | built |
-| 3 | Bargue plates | drawing what's there, not what you know | copy vs plate, read by cortex at the same grid (vessel `art_study/drills.py` scorer) | scorer built; plates waiting |
+| 3 | Bargue plates | drawing what's there, not what you know | copy vs plate, read by cortex at the same grid (vessel `art_study/drills.py` scorer) | plates stored (`references/bargue/`, provenance in `plates.json`); scorer gameable on them, see below |
 | 4 | notan, 2 then 3 values (after Arthur Wesley Dow, *Composition*, 1899) | composition is the arrangement of dark masses | her masses vs the master's, thresholded: how much of each dark mass she covers | next |
 | 5 | edges | lost and found: soften this edge, keep that one hard | @edge at exactly those boundaries | next |
 | 6 | focal point | put the eye where you say it goes | where the strongest value contrast, the hardest edge and the most saturation actually sit | next |
@@ -26,3 +26,24 @@ proves nothing.
 
 If she wants a capstone, there's one waiting: a composition of the whole family, which Kohl asked
 for on Nov 20. It's hers to take or leave.
+
+## The Bargue plates and the copy scorer (2026-12-17)
+
+Five plates of part I are in `references/bargue/`: scan pages 5, 7, 9 and 11 (eyes, mouths, noses,
+ears, all in outline) and 13 (a cast of a foot, block-in to fully shaded). Public domain, from the
+BnF's scan via Wikimedia Commons; each file's source and license is in `plates.json`.
+
+They aren't drills yet, because the copy-vs-reference scorer can be passed by doing nothing. A
+blank canvas filled with the paper's mean color, scored against the plate at 32x24:
+
+| reference | value error (digits) | cells exact | shape overlay |
+|---|---|---|---|
+| one eye, cropped from scan 5 | 0.42 | 0.59 | 1.0 |
+| the whole eyes plate | 0.56 | 0.44 | 1.0 |
+| the shaded foot, scan 13 | 1.06 | 0.16 | 1.0 |
+
+A perfect copy scores 0, 1.0 and 1.0. Shape overlay is the share of each reference shape that
+falls in one copy shape, and a blank canvas is one shape, so it always scores 1.0. Outline plates
+are mostly paper at that grid, so value error barely separates a blank from a copy. Before a plate
+goes in front of a painter, the scorer needs a channel a blank can't pass: the reference's edges
+against the copy's (cortex already reads @edge), and overlay measured both ways.

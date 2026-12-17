@@ -1,0 +1,60 @@
+{
+ "plates": [
+  {
+   "file": "bargue-part1-scan005.jpg",
+   "subject": "eyes, in outline",
+   "scan_page": "5 of 154",
+   "source": "Wikimedia Commons, from Gallica (Bibliothèque nationale de France), ark btv1b52517498w",
+   "commons_title": "File:Cours de dessin - estampe - (Charles Bargue) ; (avec le concours de Jean-Léon Gérôme) - btv1b52517498w (005 of 154).jpg",
+   "commons_url": "https://commons.wikimedia.org/wiki/File%3ACours_de_dessin_-_estampe_-_%28Charles_Bargue%29_%3B_%28avec_le_concours_de_Jean-L%C3%A9on_G%C3%A9r%C3%B4me%29_-_btv1b52517498w_%28005_of_154%29.jpg",
+   "work": "Charles Bargue, with Jean-Léon Gérôme, Cours de dessin, part I (Goupil et Cie, Paris, 1868-1870)",
+   "license": "Public domain (Commons: PD-old-100-expired, PD France; BnF CC-PD-Mark)",
+   "stored_as": "downscaled to 1200 px wide, JPEG q88; otherwise unedited"
+  },
+  {
+   "file": "bargue-part1-scan007.jpg",
+   "subject": "mouths in profile, in outline",
+   "scan_page": "7 of 154",
+   "source": "Wikimedia Commons, from Gallica (Bibliothèque nationale de France), ark btv1b52517498w",
+   "commons_title": "File:Cours de dessin - estampe - (Charles Bargue) ; (avec le concours de Jean-Léon Gérôme) - btv1b52517498w (007 of 154).jpg",
+   "commons_url": "https://commons.wikimedia.org/wiki/File%3ACours_de_dessin_-_estampe_-_%28Charles_Bargue%29_%3B_%28avec_le_concours_de_Jean-L%C3%A9on_G%C3%A9r%C3%B4me%29_-_btv1b52517498w_%28007_of_154%29.jpg",
+   "work": "Charles Bargue, with Jean-Léon Gérôme, Cours de dessin, part I (Goupil et Cie, Paris, 1868-1870)",
+   "license": "Public domain (Commons: PD-old-100-expired, PD France; BnF CC-PD-Mark)",
+   "stored_as": "downscaled to 1200 px wide, JPEG q88; otherwise unedited"
+  },
+  {
+   "file": "bargue-part1-scan009.jpg",
+   "subject": "noses in profile, in outline",
+   "scan_page": "9 of 154",
+   "source": "Wikimedia Commons, from Gallica (Bibliothèque nationale de France), ark btv1b52517498w",
+   "commons_title": "File:Cours de dessin - estampe - (Charles Bargue) ; (avec le concours de Jean-Léon Gérôme) - btv1b52517498w (009 of 154).jpg",
+   "commons_url": "https://commons.wikimedia.org/wiki/File%3ACours_de_dessin_-_estampe_-_%28Charles_Bargue%29_%3B_%28avec_le_concours_de_Jean-L%C3%A9on_G%C3%A9r%C3%B4me%29_-_btv1b52517498w_%28009_of_154%29.jpg",
+   "work": "Charles Bargue, with Jean-Léon Gérôme, Cours de dessin, part I (Goupil et Cie, Paris, 1868-1870)",
+   "license": "Public domain (Commons: PD-old-100-expired, PD France; BnF CC-PD-Mark)",
+   "stored_as": "downscaled to 1200 px wide, JPEG q88; otherwise unedited"
+  },
+  {
+   "file": "bargue-part1-scan011.jpg",
+   "subject": "ears, in outline",
+   "scan_page": "11 of 154",
+   "source": "Wikimedia Commons, from Gallica (Bibliothèque nationale de France), ark btv1b52517498w",
+   "commons_title": "File:Cours de dessin - estampe - (Charles Bargue) ; (avec le concours de Jean-Léon Gérôme) - btv1b52517498w (011 of 154).jpg",
+   "commons_url": "https://commons.wikimedia.org/wiki/File%3ACours_de_dessin_-_estampe_-_%28Charles_Bargue%29_%3B_%28avec_le_concours_de_Jean-L%C3%A9on_G%C3%A9r%C3%B4me%29_-_btv1b52517498w_%28011_of_154%29.jpg",
+   "work": "Charles Bargue, with Jean-Léon Gérôme, Cours de dessin, part I (Goupil et Cie, Paris, 1868-1870)",
+   "license": "Public domain (Commons: PD-old-100-expired, PD France; BnF CC-PD-Mark)",
+   "stored_as": "downscaled to 1200 px wide, JPEG q88; otherwise unedited"
+  },
+  {
+   "file": "bargue-part1-scan013.jpg",
+   "subject": "a cast of a foot: block-in, then fully shaded",
+   "scan_page": "13 of 154",
+   "source": "Wikimedia Commons, from Gallica (Bibliothèque nationale de France), ark btv1b52517498w",
+   "commons_title": "File:Cours de dessin - estampe - (Charles Bargue) ; (avec le concours de Jean-Léon Gérôme) - btv1b52517498w (013 of 154).jpg",
+   "commons_url": "https://commons.wikimedia.org/wiki/File%3ACours_de_dessin_-_estampe_-_%28Charles_Bargue%29_%3B_%28avec_le_concours_de_Jean-L%C3%A9on_G%C3%A9r%C3%B4me%29_-_btv1b52517498w_%28013_of_154%29.jpg",
+   "work": "Charles Bargue, with Jean-Léon Gérôme, Cours de dessin, part I (Goupil et Cie, Paris, 1868-1870)",
+   "license": "Public domain (Commons: PD-old-100-expired, PD France; BnF CC-PD-Mark)",
+   "stored_as": "downscaled to 1200 px wide, JPEG q88; otherwise unedited"
+  }
+ ],
+ "note": "Plate numbers aren't claimed: files are named by scan page. Part I's first plates are pages 5-11 (eyes, mouths, noses, ears, all outline); page 13 is the first shaded cast."
+}
