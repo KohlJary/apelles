@@ -1,0 +1,33 @@
+{
+ "reader_model": "claude-haiku-5-5",
+ "truth": {
+  "value_key": "middle",
+  "darkest_side": "left",
+  "lightest_side": "center",
+  "top_hue": "blue",
+  "bottom_hue": "green",
+  "shape_count": "1-3"
+ },
+ "answers": {
+  "value_key": "middle",
+  "darkest_side": "left",
+  "lightest_side": "right",
+  "top_hue": "blue",
+  "bottom_hue": "gray",
+  "shape_count": "4-6"
+ },
+ "per_feature": {
+  "value_key": true,
+  "darkest_side": true,
+  "lightest_side": false,
+  "top_hue": true,
+  "bottom_hue": false,
+  "shape_count": false
+ },
+ "correct": 3,
+ "of": 6,
+ "threshold": 4,
+ "holds": false,
+ "reader_saw": "A painting in 10 steps. For each step: the kind of action, why, and what the painter saw just before.\n1. fill. Why: block in the sky first, the biggest shape Saw: blank canvas, value 100 everywhere\n2. fill. Why: ground below the horizon, set a bit under the middle Saw: rows r1-r3 now sky blue, r4 still white\n3. ellipse. Why: a hill on the left to break the flat horizon Saw: horizon at y=250 runs straight across all four columns\n4. ellipse. Why: a sun up in the right to balance the hill's weight on the left Saw: r1c4 is plain sky, nothing to look at\n5. stroke. Why: a tree trunk on the ground, right of center Saw: r3c3 and r4c3 empty\n6. ellipse. Why: the tree's crown Saw: trunk top at y=230 with nothing on it\n7. darken. Why: the painting has no darks at all, and the tree melts into the hill Saw: pass 1 read: dark band 0%; r3c3 value 43.0 vs hill r3c2 37.7\n8. ellipse. Why: the sun doesn't register; push it toward white Saw: pass 1 read: r1c4 value 76.8 vs sky 73.4, only 3.4 apart\n9. darken. Why: darken the top of the sky so the light gathers lower down and around the sun Saw: pass 1 read: r1c1-r1c3 flat at 73.4, spread 0.0\n10. soften. Why: the horizon is a ruler line; lose a little of the edge Saw: pass 1 read: r4c4 edge 0.0 but the horizon is a hard step from 73 to 43\n\nYou have only the notes above, not the painting. Answer each question with one of the options given, as a JSON object with these keys and nothing else:\n- \"value_key\": Is the painting mostly dark, middle or light overall? One of: dark, middle, light.\n- \"darkest_side\": Where is the darkest large shape, left, center or right? One of: left, center, right.\n- \"lightest_side\": Where is the lightest large shape, left, center or right? One of: left, center, right.\n- \"top_hue\": What color family covers most of the top half? One of: red, orange, yellow, green, cyan, blue, purple, gray.\n- \"bottom_hue\": What color family covers most of the bottom half? One of: red, orange, yellow, green, cyan, blue, purple, gray.\n- \"shape_count\": How many large shapes (each at least 3% of the canvas)? One of: 1-3, 4-6, 7+.\n",
+ "reader_said": "{\"value_key\": \"middle\", \"darkest_side\": \"left\", \"lightest_side\": \"right\", \"top_hue\": \"blue\", \"bottom_hue\": \"gray\", \"shape_count\": \"4-6\"}\n"
+}
