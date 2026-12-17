@@ -1,0 +1,19 @@
+# What the eyes test says (2026-12-17)
+
+Read with REPORT.md, which `python -m apelles.eyes_test` writes. It covers 24 canvases of 3 to 6 flat rectangles in five hue families at three saturations, plus size, change and thin-line probes. Every truth comes from the list the canvas was drawn from. These are flat synthetic rectangles. Nothing here says how the eyes do on a real painting with gradients, texture or soft edges, and that's the next test to write.
+
+**Trust these:**
+- **Value inside a shape.** It's exact: digit error 0 on every interior cell, at both grids.
+- **Hue family.** Right for every shape found, including the faint ones (chroma about 0.10, just over cortex's gray cutoff). It hasn't been tested below that.
+- **Large shapes.** All 101 were found. Their boxes land within half a cell (5.6 px at 32x24, 3.0 px at 64x48).
+- **Darkening a shape by 5 or more value units.** @changes named the shape every time. At 3 units it missed 3 or 4 times in 10, because the cell digit didn't flip.
+
+**Don't trust these yet:**
+- **Small things.** At the default 32x24 grid, a square is found every time only from 48 px up. At 64x48, from 24 px. Below that it's hit and miss, and the per-size shares come from 12 trials each, so they're noisy. This is the tree finding again: a crown smaller than about three cells may not exist for the painter.
+- **Boundaries.** Edge cells mix two colors, and 84-89% of them read as a value neither shape has. They also make phantom shapes: about 12.5 extra small shapes per canvas, which crowd @scene and its legend. A painter reading @scene sees slivers along every edge that aren't on the canvas.
+- **Edges.** @edge >= 3 catches 87-88% of boundary cells, with false edges in about 1.5% of flat cells.
+- **Thin lines.** A 2 px line shows strongly in @edge (9) and gets its own shape, but its value in the cell is a blend (7-8 on a light ground). The painter sees a line there, not how dark it is.
+
+**What would fix the worst of it (not done here):**
+- Drop shapes whose cells all sit on a boundary, or fold them into the neighbor they're closest to in value. That cuts the phantom slivers.
+- Default to 64x48 when a canvas has detail under three cells, or have `expand` run on any shape under 2% of the canvas.
