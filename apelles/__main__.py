@@ -1,6 +1,6 @@
 """apelles look IMG | apelles paint CALLS.json OUTDIR | apelles replay LOG OUTDIR"""
 import argparse, json, sys
-from .read import describe, render_text
+from .read import describe, render_text, render_map
 from . import session
 
 
@@ -9,6 +9,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     lk = sub.add_parser("look", help="the structured read of a canvas")
     lk.add_argument("image"); lk.add_argument("--grid", type=int, default=4); lk.add_argument("--json", action="store_true")
+    lk.add_argument("--regions", action="store_true", help="the old region list instead of the Ophanic map")
     pt = sub.add_parser("paint", help="paint a JSON list of calls")
     pt.add_argument("calls"); pt.add_argument("outdir")
     pt.add_argument("--size", default="512x384"); pt.add_argument("--ground", default="#ffffff")
@@ -18,7 +19,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "look":
         d = describe(a.image, a.grid)
-        print(json.dumps(d, indent=1) if a.json else render_text(d))
+        print(json.dumps(d, indent=1) if a.json else render_text(d) if a.regions else render_map(a.image) + "\n\n" + render_text(d))
     elif a.cmd == "paint":
         w, h = (int(n) for n in a.size.lower().split("x"))
         out = session.paint(json.load(open(a.calls)), a.outdir, size=(w, h), ground=a.ground,

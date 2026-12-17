@@ -14,3 +14,8 @@ What went wrong, found from the read: the crown pixels did darken (to about valu
 grid the tree is a fraction of r3c3, so the region average hardly moved and darks still read 0%.
 The painter can't see a correction smaller than a region. Fix for the eyes: a finer grid
 (`--grid 8`) or region-free features (the darkest blob, edge maps). That's for the eyes test.
+
+Update, same night: `apelles look` now leads with an Ophanic value map and a shape list. On this
+painting the map shows why the fix didn't land: the crown (about value 24) and the hill (about 37)
+fall in the same low-mid band, so the tree reads as a bump on the hill. The next correction is
+value separation, not more darkening of a region.

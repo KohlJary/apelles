@@ -91,3 +91,80 @@ def render_text(d: Dict[str, Any]) -> str:
     for name, r in d["regions"].items():
         lines.append(f"  {name}: {r['color']} value {r['value']} (spread {r['spread']}), edge {r['edge']}")
     return "\n".join(lines)
+
+
+# -- Ophanic: the canvas as a spatial text map --------------------------------
+# Ophanic's principle (github.com/KohlJary/ophanic): an LLM can't see pixels, but
+# it can read fixed-width text whose layout *is* the space. So the canvas becomes
+# a value map in box-drawing characters, one glyph per cell (darkest to lightest),
+# plus the shapes in it: connected patches of one value band, each with its box
+# in pixels, its color and its size. A region average hides a tree; a map doesn't.
+
+GLYPHS = "█▓▒░ "  # value bands dark .. light (VALUE_BANDS order)
+
+
+def _cells(rgb: np.ndarray, cols: int, rows: int):
+    h, w = rgb.shape[:2]
+    ys = np.linspace(0, h, rows + 1).astype(int)
+    xs = np.linspace(0, w, cols + 1).astype(int)
+    out = np.zeros((rows, cols, 3))
+    for r in range(rows):
+        for c in range(cols):
+            out[r, c] = rgb[ys[r]:max(ys[r + 1], ys[r] + 1), xs[c]:max(xs[c + 1], xs[c] + 1)].reshape(-1, 3).mean(axis=0)
+    return out, xs, ys
+
+
+def shapes(img, cols: int = 48, rows: int = 24, min_cells: int = 3):
+    """Connected patches of one value band on a cols x rows cell grid (4-connected)."""
+    rgb = load(img)
+    cells, xs, ys = _cells(rgb, cols, rows)
+    band = np.clip((value_of(cells) // 20).astype(int), 0, 4)
+    seen = np.zeros_like(band, dtype=bool)
+    found = []
+    for r in range(rows):
+        for c in range(cols):
+            if seen[r, c]:
+                continue
+            b, stack, members = band[r, c], [(r, c)], []
+            seen[r, c] = True
+            while stack:
+                y, x = stack.pop()
+                members.append((y, x))
+                for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                    if 0 <= ny < rows and 0 <= nx < cols and not seen[ny, nx] and band[ny, nx] == b:
+                        seen[ny, nx] = True
+                        stack.append((ny, nx))
+            if len(members) < min_cells:
+                continue
+            rr = [m[0] for m in members]; cc = [m[1] for m in members]
+            col = np.mean([cells[m] for m in members], axis=0)
+            found.append({"band": VALUE_BANDS[b], "cells": len(members),
+                          "box": [int(xs[min(cc)]), int(ys[min(rr)]), int(xs[max(cc) + 1]), int(ys[max(rr) + 1])],
+                          "color": _hex(col), "value": round(float(value_of(col)), 1)})
+    found.sort(key=lambda s: -s["cells"])
+    for i, s in enumerate(found, 1):
+        s["id"] = f"s{i}"
+    return found
+
+
+def value_map(img, cols: int = 48, rows: int = 24) -> str:
+    """The canvas as an Ophanic-style box: one glyph per cell, dark (█) to light (space)."""
+    rgb = load(img)
+    cells, _, _ = _cells(rgb, cols, rows)
+    band = np.clip((value_of(cells) // 20).astype(int), 0, 4)
+    h, w = rgb.shape[:2]
+    title = f" ◆Canvas {w}x{h} "
+    top = "┌" + title + "─" * max(0, cols - len(title)) + "┐"
+    body = ["│" + "".join(GLYPHS[b] for b in row) + "│" for row in band]
+    bottom = "└" + "─" * cols + "┘"
+    key = "  " + "  ".join(f"{g!r}={n}" for g, n in zip(GLYPHS, VALUE_BANDS))
+    return "\n".join([top, *body, bottom, key])
+
+
+def render_map(img, cols: int = 48, rows: int = 24, top: int = 12) -> str:
+    """What the painter reads: the map, then the biggest shapes in it."""
+    lines = [value_map(img, cols, rows), "Shapes (connected patches of one value band, biggest first):"]
+    for s in shapes(img, cols, rows)[:top]:
+        x0, y0, x1, y1 = s["box"]
+        lines.append(f"  {s['id']}: {s['band']} {s['color']} value {s['value']}, box [{x0},{y0},{x1},{y1}], {s['cells']} cells")
+    return "\n".join(lines)

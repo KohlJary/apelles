@@ -63,3 +63,18 @@ def test_paint_log_and_replay(tmp_path):
     assert (tmp_path / "a" / "frames" / "0004.png").exists()
     r = session.replay(tmp_path / "a" / "log.jsonl", tmp_path / "b")
     assert r["identical"], r
+
+
+def test_ophanic_map_sees_a_small_dark_shape_a_region_average_hides():
+    from apelles.read import shapes, value_map
+    im = Image.new("RGB", (480, 240), (230, 230, 230))
+    im.paste((20, 20, 20), (300, 60, 340, 120))   # small dark "tree", inside one 4x4 region
+    found = shapes(im)
+    dark = [s for s in found if s["band"] == "dark"]
+    assert len(dark) == 1
+    x0, y0, x1, y1 = dark[0]["box"]
+    assert abs(x0 - 300) <= 10 and abs(x1 - 340) <= 10 and abs(y0 - 60) <= 10 and abs(y1 - 120) <= 10
+    m = value_map(im)
+    assert "█" in m and m.splitlines()[0].startswith("┌ ◆Canvas 480x240")
+    # the 4x4 region read barely moves: the region holding it stays "light-ish"
+    assert describe(im)["regions"]["r2c3"]["value"] > 60

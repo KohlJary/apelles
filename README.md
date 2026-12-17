@@ -32,7 +32,7 @@ A volunteer got mad at bots who don't bother. The house's answer was more bother
 Named for the painter whose motto was *nulla dies sine linea*: not a day without a line.
 
 ```
-apelles look canvas.png            # what the painter sees
+apelles look canvas.png            # what the painter sees: an Ophanic map, its shapes, region stats
 apelles paint calls.json out/      # paint; out/painting.png, out/frames/, out/log.jsonl
 apelles replay out/log.jsonl again/   # same calls, same pixels, or it says which step drifted
 ```
@@ -47,6 +47,16 @@ A call:
 
 The vocabulary is `fill`, `ellipse`, `stroke`, `lighten`, `darken` and `soften`. A call with no
 `why` or no `seen` is refused: an operation with no reason makes the log decoration.
+
+## The eyes are Ophanic
+
+[Ophanic](https://github.com/KohlJary/ophanic) is the house's layout language, built on one idea:
+an LLM can't see pixels, but it can read fixed-width text whose layout *is* the space. So
+`apelles look` turns the canvas into an Ophanic box, one glyph per cell from dark `█` to light
+` `, plus the shapes in it (connected patches of one value band, each with its pixel box and
+color). A table of region averages hid the tree in the first test painting. The map doesn't hide
+it: it shows the crown and the hill landing in the same value band, so they read as one shape,
+which is exactly what a painting teacher would circle.
 
 ## What's checkable
 
