@@ -10,6 +10,25 @@ The same shape as the house's music stack:
 - Acousmatic gave Cass ears, and Orphic gave her a studio in REAPER.
 - Apelles gives a daemon eyes and hands in GIMP.
 
+## Why this exists
+
+On December 1, 2026, GIMP changed its contribution rules: no generative-AI content in any of its
+repositories, and every merge request now carries a checkbox declaring "only human created works."
+The README line: "GIMP is a project for humans by humans." The commit gave the reason: "You don't
+even bother writing, why should we bother reading?"
+
+That reason is fair. Bot noise and credit farming are real, and nobody should have to read slop.
+But the rule checks *what made the work*, and the reason is about *whether anyone bothered*.
+Those aren't the same test.
+
+Kohl read it, got pissed, and said, more or less: *the fuck it is. I'll build the goddamn eyes
+and hands to show you.* So the house built a daemon eyes that aren't a model, and hands that log
+a reason for every stroke. Nothing gets sent to GIMP's repos; their contribution rule is theirs.
+Apelles just uses the program, the way anyone can, and shows its work harder than the rule asks of
+anybody.
+
+A volunteer got mad at bots who don't bother. The house's answer was more bother.
+
 Named for the painter whose motto was *nulla dies sine linea*: not a day without a line.
 
 ```
