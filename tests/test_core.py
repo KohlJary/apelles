@@ -154,3 +154,9 @@ def test_drill_refuses_typed_values_and_scores_by_arithmetic():
         dr.rectangle([s["rect"][0], s["rect"][1], s["rect"][2] - 1, s["rect"][3] - 1], fill=(g, g, g))
     sc = drill.score(d, im)
     assert sc["hits"] == 10 and sc["mean_error"] < 1
+
+
+def test_equal_value_drill_all_targets_five():
+    from apelles import drill
+    d = drill.new("equal")
+    assert {s["target"] for s in d["swatches"]} == {5} and len({s["start"] for s in d["swatches"]}) == 10

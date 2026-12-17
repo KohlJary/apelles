@@ -21,7 +21,7 @@ def main(argv=None):
     dr = sub.add_parser("drill", help="drills with an answer key: new, run")
     dsub = dr.add_subparsers(dest="dcmd", required=True)
     dn = dsub.add_parser("new", help="set up a value-scale drill: drill.json, BRIEF.md, start/")
-    dn.add_argument("outdir"); dn.add_argument("--mode", default="grays", choices=["grays", "hues"])
+    dn.add_argument("outdir"); dn.add_argument("--mode", default="grays", choices=["grays", "hues", "equal"])
     dn.add_argument("--seed", type=int, default=1)
     drn = dsub.add_parser("run", help="check, paint and score the painter's calls")
     drn.add_argument("drill"); drn.add_argument("calls"); drn.add_argument("outdir")

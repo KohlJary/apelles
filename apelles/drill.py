@@ -11,6 +11,8 @@ Two modes:
   grays  every swatch starts mid-gray; targets 0..9 left to right. The warm-up.
   hues   ten pigment colors, targets shuffled by seed, so cadmium yellow may have to go to 1
          and ultramarine to 8. This is the skill: value is independent of hue.
+  equal  ten pigment colors, every target 5. The inverse, and the one painters call hardest:
+         the eye keeps insisting yellow is lighter. Squint-test it with the spread line.
 
 Scoring is Ophanic arithmetic, no model: the mean value (Rec. 709 luma, 0-100) of each
 swatch's inner box, against the center of its target band (N*10+5).
@@ -53,8 +55,10 @@ def new(mode: str = "grays", seed: int = 1) -> Dict[str, Any]:
         targets = list(range(10))
         random.Random(seed).shuffle(targets)
         swatches = [{"name": n, "start": c, "target": t} for (n, c), t in zip(PIGMENTS, targets)]
+    elif mode == "equal":
+        swatches = [{"name": n, "start": c, "target": 5} for n, c in PIGMENTS]
     else:
-        raise ValueError("mode is grays or hues")
+        raise ValueError("mode is grays, hues or equal")
     for k, s in enumerate(swatches):
         s["rect"] = _rect(k)
     return {"drill": "value-scale", "mode": mode, "seed": seed, "size": list(SIZE), "ground": GROUND,
@@ -94,13 +98,16 @@ def score(d: Dict[str, Any], painting) -> Dict[str, Any]:
                      "hit": min(9, int(v // 10)) == s["target"],
                      "hue_start": start_fam, "hue_now": fam})
     hits = sum(r["hit"] for r in rows)
+    vals = [r["value"] for r in rows]
     return {"drill": "value-scale", "mode": d["mode"], "seed": d["seed"], "hits": hits,
-            "mean_error": round(sum(r["error"] for r in rows) / len(rows), 1), "swatches": rows}
+            "mean_error": round(sum(r["error"] for r in rows) / len(rows), 1),
+            "spread": round(max(vals) - min(vals), 1), "swatches": rows}
 
 
 def render_score(sc: Dict[str, Any]) -> str:
     out = [f"# Value scale ({sc['mode']}, seed {sc['seed']}): {sc['hits']}/10 in band, "
-           f"mean error {sc['mean_error']} value units (a band is 10)", "",
+           f"mean error {sc['mean_error']} value units (a band is 10), spread {sc.get('spread')} "
+           "(lightest minus darkest swatch; in equal mode, the squint test: under 10 reads as one value)", "",
            "| # | swatch | target | value | digit | error | hit | hue start -> now |", "|---|---|---|---|---|---|---|---|"]
     for r in sc["swatches"]:
         hs = lambda c: HUE_NAMES.get(c, c)  # noqa: E731
