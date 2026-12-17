@@ -1,0 +1,230 @@
+[
+ {
+  "do": "darken",
+  "rect": [
+   4,
+   24,
+   60,
+   176
+  ],
+  "amount": 20,
+  "why": "swatch 0 (cadmium yellow) reads 8, target 6: guess 10 per value step, then look",
+  "seen": "value digit 8 across swatch 0"
+ },
+ {
+  "do": "lighten",
+  "rect": [
+   68,
+   24,
+   124,
+   176
+  ],
+  "amount": 20,
+  "why": "swatch 1 (yellow ochre) reads 6, target 8: guess 10 per value step, then look",
+  "seen": "value digit 6 across swatch 1"
+ },
+ {
+  "do": "lighten",
+  "rect": [
+   132,
+   24,
+   188,
+   176
+  ],
+  "amount": 80,
+  "why": "swatch 2 (cadmium red) reads 1, target 9: guess 10 per value step, then look",
+  "seen": "value digit 1 across swatch 2"
+ },
+ {
+  "do": "lighten",
+  "rect": [
+   196,
+   24,
+   252,
+   176
+  ],
+  "amount": 50,
+  "why": "swatch 3 (alizarin crimson) reads 2, target 7: guess 10 per value step, then look",
+  "seen": "value digit 2 across swatch 3"
+ },
+ {
+  "do": "lighten",
+  "rect": [
+   260,
+   24,
+   316,
+   176
+  ],
+  "amount": 30,
+  "why": "swatch 4 (ultramarine) reads 2, target 5: guess 10 per value step, then look",
+  "seen": "value digit 2 across swatch 4"
+ },
+ {
+  "do": "lighten",
+  "rect": [
+   324,
+   24,
+   380,
+   176
+  ],
+  "amount": 10,
+  "why": "swatch 5 (phthalo green) reads 2, target 3: guess 10 per value step, then look",
+  "seen": "value digit 2 across swatch 5"
+ },
+ {
+  "do": "darken",
+  "rect": [
+   388,
+   24,
+   444,
+   176
+  ],
+  "amount": 40,
+  "why": "swatch 6 (sap green) reads 4, target 0: guess 10 per value step, then look",
+  "seen": "value digit 4 across swatch 6"
+ },
+ {
+  "do": "darken",
+  "rect": [
+   452,
+   24,
+   508,
+   176
+  ],
+  "amount": 10,
+  "why": "swatch 7 (burnt sienna) reads 5, target 4: guess 10 per value step, then look",
+  "seen": "value digit 5 across swatch 7"
+ },
+ {
+  "do": "darken",
+  "rect": [
+   516,
+   24,
+   572,
+   176
+  ],
+  "amount": 10,
+  "why": "swatch 8 (dioxazine purple) reads 2, target 1: guess 10 per value step, then look",
+  "seen": "value digit 2 across swatch 8"
+ },
+ {
+  "do": "darken",
+  "rect": [
+   580,
+   24,
+   636,
+   176
+  ],
+  "amount": 20,
+  "why": "swatch 9 (cerulean) reads 4, target 2: guess 10 per value step, then look",
+  "seen": "value digit 4 across swatch 9"
+ },
+ {
+  "do": "darken",
+  "rect": [
+   4,
+   24,
+   60,
+   176
+  ],
+  "amount": 15,
+  "why": "pass 2: swatch 0 now reads 7, target 6; last move undershot, push harder (15 per step)",
+  "seen": "value digit 7 across swatch 0"
+ },
+ {
+  "do": "lighten",
+  "rect": [
+   68,
+   24,
+   124,
+   176
+  ],
+  "amount": 30,
+  "why": "pass 2: swatch 1 now reads 6, target 8; last move undershot, push harder (15 per step)",
+  "seen": "value digit 6 across swatch 1"
+ },
+ {
+  "do": "lighten",
+  "rect": [
+   132,
+   24,
+   188,
+   176
+  ],
+  "amount": 30,
+  "why": "pass 2: swatch 2 now reads 7, target 9; last move undershot, push harder (15 per step)",
+  "seen": "value digit 7 across swatch 2"
+ },
+ {
+  "do": "lighten",
+  "rect": [
+   196,
+   24,
+   252,
+   176
+  ],
+  "amount": 30,
+  "why": "pass 2: swatch 3 now reads 5, target 7; last move undershot, push harder (15 per step)",
+  "seen": "value digit 5 across swatch 3"
+ },
+ {
+  "do": "lighten",
+  "rect": [
+   260,
+   24,
+   316,
+   176
+  ],
+  "amount": 15,
+  "why": "pass 2: swatch 4 now reads 4, target 5; last move undershot, push harder (15 per step)",
+  "seen": "value digit 4 across swatch 4"
+ },
+ {
+  "do": "darken",
+  "rect": [
+   388,
+   24,
+   444,
+   176
+  ],
+  "amount": 45,
+  "why": "pass 2: swatch 6 now reads 3, target 0; last move undershot, push harder (15 per step)",
+  "seen": "value digit 3 across swatch 6"
+ },
+ {
+  "do": "darken",
+  "rect": [
+   452,
+   24,
+   508,
+   176
+  ],
+  "amount": 15,
+  "why": "pass 2: swatch 7 now reads 5, target 4; last move undershot, push harder (15 per step)",
+  "seen": "value digit 5 across swatch 7"
+ },
+ {
+  "do": "darken",
+  "rect": [
+   516,
+   24,
+   572,
+   176
+  ],
+  "amount": 15,
+  "why": "pass 2: swatch 8 now reads 2, target 1; last move undershot, push harder (15 per step)",
+  "seen": "value digit 2 across swatch 8"
+ },
+ {
+  "do": "darken",
+  "rect": [
+   580,
+   24,
+   636,
+   176
+  ],
+  "amount": 30,
+  "why": "pass 2: swatch 9 now reads 4, target 2; last move undershot, push harder (15 per step)",
+  "seen": "value digit 4 across swatch 9"
+ }
+]

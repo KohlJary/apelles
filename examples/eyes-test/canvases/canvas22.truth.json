@@ -1,0 +1,57 @@
+[
+ {
+  "box": [
+   114,
+   1,
+   230,
+   92
+  ],
+  "color": "#648c69",
+  "family": "G",
+  "sat": "muted"
+ },
+ {
+  "box": [
+   73,
+   235,
+   213,
+   322
+  ],
+  "color": "#e1cd28",
+  "family": "Y",
+  "sat": "strong"
+ },
+ {
+  "box": [
+   11,
+   87,
+   71,
+   153
+  ],
+  "color": "#b9af64",
+  "family": "Y",
+  "sat": "muted"
+ },
+ {
+  "box": [
+   325,
+   14,
+   429,
+   75
+  ],
+  "color": "#32a046",
+  "family": "G",
+  "sat": "strong"
+ },
+ {
+  "box": [
+   226,
+   251,
+   343,
+   312
+  ],
+  "color": "#32a046",
+  "family": "G",
+  "sat": "strong"
+ }
+]

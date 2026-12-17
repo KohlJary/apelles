@@ -1,0 +1,261 @@
+# Canvas 512x384
+# grid 32x24, one cell = 16x16 px. Anything smaller than a cell can't be seen here; @fovea zooms where @edge sees detail the grid can't name; expand drills into any shape.
+
+@value [0 black .. 9 white]
+99999999999999999999999999999999
+99999999999999999999999999999999
+99999999999999999999999998666666
+99999999999999999999999998555555
+99999999999999999999999998555555
+99999999999999998777777788555555
+99999999999999997555555578555555
+99999999999999997555555578555555
+99999999766667997555555578555555
+99999999622224997555555579999999
+99999999622224997555555579999999
+99999999633334997555555579999999
+99999999999999997555555579999999
+99999999999999997555555579996448
+99999999999999998888888889996448
+99999999999999999999999999996448
+99999999999999965569999999996448
+99999999999999965559999999996448
+99999999888899965559999999996448
+99999999755599999999999999999999
+99999999755599999999999999999999
+99999999755599999999999999999999
+99999999866699999999999999999999
+99999999999999999999999999999999
+
+@hue [R O Y G C B P hue, lowercase muted; K near-black, W near-white, . gray]
+oooooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooooo
+ooooooooooooooooooooooooooOOOOOO
+ooooooooooooooooooooooooooOOOOOO
+ooooooooooooooooooooooooooOOOOOO
+oooooooooooooooooOOOOOOOooOOOOOO
+ooooooooooooooooOOOOOOOOOoOOOOOO
+ooooooooooooooooOOOOOOOOOoOOOOOO
+ooooooooRRRRRRooOOOOOOOOOoOOOOOO
+ooooooooRRRRRRooOOOOOOOOOooooooo
+ooooooooRRRRRRooOOOOOOOOOooooooo
+ooooooooRRRRRRooOOOOOOOOOooooooo
+ooooooooooooooooOOOOOOOOOooooooo
+ooooooooooooooooOOOOOOOOOoooRRRo
+ooooooooooooooooooooooooooooRRRo
+ooooooooooooooooooooooooooooRRRo
+oooooooooooooooOOOOoooooooooRRRo
+oooooooooooooooOOOOoooooooooRRRo
+ooooooooo...oooOOOOoooooooooRRRo
+oooooooo.bbboooooooooooooooooooo
+oooooooo.bbboooooooooooooooooooo
+oooooooo.bbboooooooooooooooooooo
+oooooooo....oooooooooooooooooooo
+oooooooooooooooooooooooooooooooo
+
+@edge [0 flat .. 9 hard edge]
+00000000000000000000000000000000
+00000000000000000000000000000000
+00000000000000000000000006444449
+00000000000000000000000004000009
+00000000000000000000000004000009
+00000000000000006444444464000009
+00000000000000004000000044000009
+00000000000000004000000044000009
+00000000977779004000000046444449
+00000000700007004000000044444444
+00000000700007004000000040000000
+00000000977779004000000040000000
+00000000000000004000000040006666
+00000000000000004000000040008668
+00000000000000006444444460006006
+00000000000000000000000000006006
+00000000000000064460000000006006
+00000000000000040040000000006006
+00000000755750064460000000008668
+00000000500550000000000000006666
+00000000500550000000000000000000
+00000000500550000000000000000000
+00000000755750000000000000000000
+00000000000000000000000000000000
+
+@scene [each letter is one shape: same value and hue, connected; · too small to name]
+┌────────────────────────────────┐
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaacccccc│
+│aaaaaaaaaaaaaaaaaaaaaaaaaacccccc│
+│aaaaaaaaaaaaaaaaaaaaaaaaaacccccc│
+│aaaaaaaaaaaaaaaaaaaaaaaaaacccccc│
+│aaaaaaaaaaaaaaaadbbbbbbbdacccccc│
+│aaaaaaaaaaaaaaaadbbbbbbbdacccccc│
+│aaaaaaaaaaaaaaaadbbbbbbbdacccccc│
+│aaaaaaaaafffffaadbbbbbbbdaaaaaaa│
+│aaaaaaaaafffffaadbbbbbbbdaaaaaaa│
+│aaaaaaaaafffffaadbbbbbbbdaaaaaaa│
+│aaaaaaaaaaaaaaaadbbbbbbbdaaaaaaa│
+│aaaaaaaaaaaaaaaadbbbbbbbdaaaeeea│
+│aaaaaaaaaaaaaaaadddddddddaaaeeea│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaeeea│
+│aaaaaaaaaaaaaaaggggaaaaaaaaaeeea│
+│aaaaaaaaaaaaaaaggggaaaaaaaaaeeea│
+│aaaaaaaaaaaaaaaggggaaaaaaaaaeeea│
+│aaaaaaaaahhhaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaahhhaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaahhhaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaahhhaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+└────────────────────────────────┘
+
+## Shapes (geometry only: what they depict is the painter's call)
+a: value 9 | #ece8e0 orange (muted) | box [0, 0, 512, 384] | 77% of canvas | touches b c d e f g h
+b: value 5 | #b4825a orange | box [272, 96, 384, 224] | 7% of canvas | touches a d
+c: value 5 | #b5835b orange | box [416, 32, 512, 144] | 5% of canvas | touches a
+d: value 8 | #dfd1c2 orange (muted) | box [256, 96, 400, 240] | 3% of canvas | touches a b
+e: value 4 | #aa5a55 red | box [448, 208, 496, 304] | 2% of canvas | touches a
+f: value 2 | #c82828 red | box [144, 144, 224, 192] | 2% of canvas | touches a
+g: value 5 | #dd822e orange | box [240, 256, 304, 304] | 2% of canvas | touches a
+h: value 5 | #7d8091 blue (muted) | box [144, 304, 192, 368] | 2% of canvas | touches a
+
+@alerts
+- no darks: the lowest value anywhere is 2 (nothing at 0-1)
+- a and d touch at value 9 vs 8: from a distance they read as one shape
+# 21 boundary sliver(s) folded into a neighbor: blends of two sides of an edge, not shapes
+
+@fovea 1 [box [128, 128, 240, 208], zoomed to 28x20, one cell = 4x4 px; letters are local to this zoom]
+@value
+9999999999999999999999999999
+9999999999999999999999999999
+9966666666666666666666689999
+9922222222222222222222279999
+9922222222222222222222279999
+9922222222222222222222279999
+9922222222222222222222279999
+9922222222222222222222279999
+9922222222222222222222279999
+9922222222222222222222279999
+9922222222222222222222279999
+9922222222222222222222279999
+9922222222222222222222279999
+9922222222222222222222279999
+9922222222222222222222279999
+9966666666666666666666689999
+9999999999999999999999999999
+9999999999999999999999999999
+9999999999999999999999999999
+9999999999999999999999999999
+@scene
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aacccccccccccccccccccccaaaaa
+aabbbbbbbbbbbbbbbbbbbbbeaaaa
+aabbbbbbbbbbbbbbbbbbbbbeaaaa
+aabbbbbbbbbbbbbbbbbbbbbeaaaa
+aabbbbbbbbbbbbbbbbbbbbbeaaaa
+aabbbbbbbbbbbbbbbbbbbbbeaaaa
+aabbbbbbbbbbbbbbbbbbbbbeaaaa
+aabbbbbbbbbbbbbbbbbbbbbeaaaa
+aabbbbbbbbbbbbbbbbbbbbbeaaaa
+aabbbbbbbbbbbbbbbbbbbbbeaaaa
+aabbbbbbbbbbbbbbbbbbbbbeaaaa
+aabbbbbbbbbbbbbbbbbbbbbeaaaa
+aabbbbbbbbbbbbbbbbbbbbbeaaaa
+aadddddddddddddddddddddaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+a: value 9 | #ece8e0 orange | canvas box [128, 128, 240, 208] | 45% of this zoom
+b: value 2 | #c82828 red | canvas box [136, 140, 220, 188] | 45% of this zoom
+c: value 6 | #da8884 red | canvas box [136, 136, 220, 140] | 4% of this zoom
+d: value 6 | #da8884 red | canvas box [136, 188, 220, 192] | 4% of this zoom
+e: value 7 | #e3b8b2 red | canvas box [220, 140, 224, 188] | 2% of this zoom
+
+@fovea 2 [box [128, 288, 208, 384], zoomed to 20x24, one cell = 4x4 px; letters are local to this zoom]
+@value
+99999999999999999999
+99999999999999999999
+99999999999999999999
+99877777777777779999
+99755555555555559999
+99755555555555559999
+99755555555555559999
+99755555555555559999
+99755555555555559999
+99755555555555559999
+99755555555555559999
+99755555555555559999
+99755555555555559999
+99755555555555559999
+99755555555555559999
+99755555555555559999
+99755555555555559999
+99755555555555559999
+99888888888888889999
+99999999999999999999
+99999999999999999999
+99999999999999999999
+99999999999999999999
+99999999999999999999
+@scene
+aaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaa
+aaaeeeeeeeeeeeeeaaaa
+aacbbbbbbbbbbbbbaaaa
+aacbbbbbbbbbbbbbaaaa
+aacbbbbbbbbbbbbbaaaa
+aacbbbbbbbbbbbbbaaaa
+aacbbbbbbbbbbbbbaaaa
+aacbbbbbbbbbbbbbaaaa
+aacbbbbbbbbbbbbbaaaa
+aacbbbbbbbbbbbbbaaaa
+aacbbbbbbbbbbbbbaaaa
+aacbbbbbbbbbbbbbaaaa
+aacbbbbbbbbbbbbbaaaa
+aacbbbbbbbbbbbbbaaaa
+aacbbbbbbbbbbbbbaaaa
+aacbbbbbbbbbbbbbaaaa
+aaddddddddddddddaaaa
+aaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaa
+a: value 9 | #ece8e0 orange | canvas box [128, 288, 208, 384] | 54% of this zoom
+b: value 5 | #7d8091 blue | canvas box [140, 304, 192, 360] | 38% of this zoom
+c: value 7 | #b4b4b8 gray | canvas box [136, 304, 140, 360] | 3% of this zoom
+d: value 8 | #d1cfcd gray | canvas box [136, 360, 192, 364] | 3% of this zoom
+e: value 7 | #b4b4b8 gray | canvas box [140, 300, 192, 304] | 3% of this zoom
+
+@fovea 3 [box [224, 240, 272, 288], zoomed to 12x12, one cell = 4x4 px; letters are local to this zoom]
+@value
+999999999999
+999999999999
+999999999999
+999999999999
+999997777777
+999996555555
+999996555555
+999996555555
+999996555555
+999996555555
+999996555555
+999996555555
+@scene
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaccccccc
+aaaaadbbbbbb
+aaaaadbbbbbb
+aaaaadbbbbbb
+aaaaadbbbbbb
+aaaaadbbbbbb
+aaaaadbbbbbb
+aaaaadbbbbbb
+a: value 9 | #ece8e0 orange | canvas box [224, 240, 272, 288] | 61% of this zoom
+b: value 5 | #dc781e orange | canvas box [248, 260, 272, 288] | 29% of this zoom
+c: value 7 | #e4b282 orange | canvas box [244, 256, 272, 260] | 5% of this zoom
+d: value 6 | #e0944e orange | canvas box [244, 260, 248, 288] | 5% of this zoom

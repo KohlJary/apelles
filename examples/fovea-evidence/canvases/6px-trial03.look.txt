@@ -1,0 +1,79 @@
+# truth: a 6 px dark square at [298, 31, 304, 37]
+# overview found it: False | overview or fovea found it: True
+
+# Canvas 512x384
+# grid 32x24, one cell = 16x16 px. Anything smaller than a cell can't be seen here; @fovea zooms where @edge sees detail the grid can't name; expand drills into any shape.
+
+@scene [each letter is one shape: same value and hue, connected; · too small to name]
+┌────────────────────────────────┐
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaabaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaabaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+└────────────────────────────────┘
+
+## Shapes (geometry only: what they depict is the painter's call)
+a: value 9 | #ece8e0 orange (muted) | box [0, 0, 512, 384] | 100% of canvas | touches b
+b: value 8 | #dedad3 orange (muted) | box [288, 16, 304, 48] | 0% of canvas | touches a
+
+@alerts
+- no darks: the lowest value anywhere is 8 (nothing at 0-1)
+- narrow value range: 8-9
+
+@fovea 1 [box [272, 0, 320, 64], zoomed to 12x16, one cell = 4x4 px; letters are local to this zoom]
+@value
+999999999999
+999999999999
+999999999999
+999999999999
+999999999999
+999999999999
+999999999999
+999999879999
+999999519999
+999999879999
+999999999999
+999999999999
+999999999999
+999999999999
+999999999999
+999999999999
+@scene
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaabaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+a: value 9 | #ece8e0 orange | canvas box [272, 0, 320, 64] | 99% of this zoom
+b: value 1 | #282828 gray | canvas box [300, 32, 304, 36] | 1% of this zoom

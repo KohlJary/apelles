@@ -1,0 +1,119 @@
+{
+ "drill": "value-scale",
+ "mode": "hues",
+ "seed": 1,
+ "hits": 1,
+ "mean_error": 14.3,
+ "swatches": [
+  {
+   "swatch": 0,
+   "name": "cadmium yellow",
+   "target": 6,
+   "value": 76.3,
+   "digit": 7,
+   "error": 11.3,
+   "hit": false,
+   "hue_start": "Y",
+   "hue_now": "Y"
+  },
+  {
+   "swatch": 1,
+   "name": "yellow ochre",
+   "target": 8,
+   "value": 67.6,
+   "digit": 6,
+   "error": 17.4,
+   "hit": false,
+   "hue_start": "O",
+   "hue_now": "O"
+  },
+  {
+   "swatch": 2,
+   "name": "cadmium red",
+   "target": 9,
+   "value": 72.4,
+   "digit": 7,
+   "error": 22.6,
+   "hit": false,
+   "hue_start": "R",
+   "hue_now": "R"
+  },
+  {
+   "swatch": 3,
+   "name": "alizarin crimson",
+   "target": 7,
+   "value": 59.3,
+   "digit": 5,
+   "error": 15.7,
+   "hit": false,
+   "hue_start": "R",
+   "hue_now": "R"
+  },
+  {
+   "swatch": 4,
+   "name": "ultramarine",
+   "target": 5,
+   "value": 48.7,
+   "digit": 4,
+   "error": 6.3,
+   "hit": false,
+   "hue_start": "B",
+   "hue_now": "B"
+  },
+  {
+   "swatch": 5,
+   "name": "phthalo green",
+   "target": 3,
+   "value": 32.5,
+   "digit": 3,
+   "error": 2.5,
+   "hit": true,
+   "hue_start": "G",
+   "hue_now": "G"
+  },
+  {
+   "swatch": 6,
+   "name": "sap green",
+   "target": 0,
+   "value": 38.7,
+   "digit": 3,
+   "error": 33.7,
+   "hit": false,
+   "hue_start": "G",
+   "hue_now": "G"
+  },
+  {
+   "swatch": 7,
+   "name": "burnt sienna",
+   "target": 4,
+   "value": 52.9,
+   "digit": 5,
+   "error": 7.9,
+   "hit": false,
+   "hue_start": "R",
+   "hue_now": "R"
+  },
+  {
+   "swatch": 8,
+   "name": "dioxazine purple",
+   "target": 1,
+   "value": 24.2,
+   "digit": 2,
+   "error": 9.2,
+   "hit": false,
+   "hue_start": "P",
+   "hue_now": "P"
+  },
+  {
+   "swatch": 9,
+   "name": "cerulean",
+   "target": 2,
+   "value": 41.3,
+   "digit": 4,
+   "error": 16.3,
+   "hit": false,
+   "hue_start": "B",
+   "hue_now": "B"
+  }
+ ]
+}

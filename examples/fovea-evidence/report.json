@@ -1,0 +1,104 @@
+{
+ "phantoms_per_canvas": {
+  "fold_off": 12.58,
+  "fold_on": 1.46
+ },
+ "squares": [
+  {
+   "grid": "32x24",
+   "side_px": 4,
+   "overview": 0.0,
+   "with_fovea": 0.167
+  },
+  {
+   "grid": "32x24",
+   "side_px": 6,
+   "overview": 0.0,
+   "with_fovea": 1.0
+  },
+  {
+   "grid": "32x24",
+   "side_px": 8,
+   "overview": 0.0,
+   "with_fovea": 1.0
+  },
+  {
+   "grid": "32x24",
+   "side_px": 12,
+   "overview": 0.0,
+   "with_fovea": 1.0
+  },
+  {
+   "grid": "32x24",
+   "side_px": 16,
+   "overview": 0.0,
+   "with_fovea": 1.0
+  },
+  {
+   "grid": "32x24",
+   "side_px": 24,
+   "overview": 0.083,
+   "with_fovea": 1.0
+  },
+  {
+   "grid": "32x24",
+   "side_px": 32,
+   "overview": 0.0,
+   "with_fovea": 1.0
+  },
+  {
+   "grid": "32x24",
+   "side_px": 48,
+   "overview": 1.0,
+   "with_fovea": 1.0
+  },
+  {
+   "grid": "64x48",
+   "side_px": 4,
+   "overview": 0.0,
+   "with_fovea": 1.0
+  },
+  {
+   "grid": "64x48",
+   "side_px": 6,
+   "overview": 0.0,
+   "with_fovea": 1.0
+  },
+  {
+   "grid": "64x48",
+   "side_px": 8,
+   "overview": 0.0,
+   "with_fovea": 1.0
+  },
+  {
+   "grid": "64x48",
+   "side_px": 12,
+   "overview": 0.0,
+   "with_fovea": 1.0
+  },
+  {
+   "grid": "64x48",
+   "side_px": 16,
+   "overview": 0.333,
+   "with_fovea": 1.0
+  },
+  {
+   "grid": "64x48",
+   "side_px": 24,
+   "overview": 1.0,
+   "with_fovea": 1.0
+  },
+  {
+   "grid": "64x48",
+   "side_px": 32,
+   "overview": 1.0,
+   "with_fovea": 1.0
+  },
+  {
+   "grid": "64x48",
+   "side_px": 48,
+   "overview": 1.0,
+   "with_fovea": 1.0
+  }
+ ]
+}

@@ -33,3 +33,7 @@ Both fixes above are now in `cortex.py`, and `apelles look` uses them. Measured 
 **Fovea:** the eyes' saccade. Cells the overview couldn't name, plus small shapes with an edge on them, get grouped. The three biggest groups are perceived again at a quarter of the cell size and printed under `@fovea`. The first version only triggered on edges. It missed mid-size squares (32 px found 75% of the time), because folding had handed the square's edge cells to the ground. Unnamed cells trigger now, edge or not.
 
 `perceive()` still defaults to `fold=False`, so bet 4's pre-registered features read exactly as they did when it was registered. A 4 px square on 4 px zoom cells is still a coin flip: that's the zoom's own grid limit, and it would take a second zoom.
+
+The 24 canvases are in `canvases/`, each with its truth (the shapes it was drawn from) and the read
+`apelles look` gives today (folding and fovea on). The square probes behind the fovea numbers are
+in `examples/fovea-evidence/`.

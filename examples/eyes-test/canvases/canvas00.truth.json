@@ -1,0 +1,46 @@
+[
+ {
+  "box": [
+   66,
+   189,
+   181,
+   298
+  ],
+  "color": "#b9af64",
+  "family": "Y",
+  "sat": "muted"
+ },
+ {
+  "box": [
+   33,
+   6,
+   153,
+   120
+  ],
+  "color": "#aa5a55",
+  "family": "R",
+  "sat": "muted"
+ },
+ {
+  "box": [
+   243,
+   203,
+   352,
+   313
+  ],
+  "color": "#32a046",
+  "family": "G",
+  "sat": "strong"
+ },
+ {
+  "box": [
+   343,
+   32,
+   477,
+   73
+  ],
+  "color": "#7d8a7f",
+  "family": "G",
+  "sat": "faint"
+ }
+]

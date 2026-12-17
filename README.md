@@ -115,6 +115,32 @@ It's a tree, and the eyes found the beginner's mistake in it too: the crown and 
 value apart, so from across the room they're one blob. That's the next lesson, and it came from
 arithmetic, not from anybody's opinion.
 
+## Drills with an answer key
+
+The first is the value scale, and the obvious version is a trap. A painter who can type a color can
+type `#1a1a1a` and get 10 out of 10 without ever looking. So here the swatches start as pigment
+colors, and the only moves are `lighten` and `darken`. Those don't map one-to-one onto value, and
+they map differently for each hue. To hit the target you have to look and adjust.
+
+```
+apelles drill new out/ --mode hues --seed 1     # drill.json, BRIEF.md, start/
+apelles drill run out/drill.json calls.json pass1/   # refuses typed colors; paints, logs, scores
+```
+
+In RoboKohl's dry run (examples/drill-value-scale-dryrun), the arithmetic guess landed 1 swatch out
+of 10. After three more passes of looking it was 5 of 10, with the error down every pass. Cadmium
+red starts at value 1, and it has to go to 9.
+
+## Evidence in this repo
+
+- `examples/smoke-robokohl/`: the first painting, its log, and the tree.
+- `examples/eyes-test/`: 24 known canvases with their truth and today's read, plus the report and
+  findings (what to trust and what not to).
+- `examples/fovea-evidence/`: every probe canvas behind "48 px to 6 px", each with its read, and the
+  script that regenerates them.
+- `examples/drill-value-scale-dryrun/`: four logged passes of the value scale.
+- `docs/bet4-prereg.md`: bet 4, written down before any run.
+
 ## What's checkable
 
 1. **Replay.** The same calls in a pinned environment (GIMP, OS, Apelles version, recorded on the

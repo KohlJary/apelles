@@ -135,3 +135,22 @@ def test_fold_drops_boundary_slivers_keeps_small_real_shapes():
     raw, folded = perceive(im, 32, 24), perceive(im, 32, 24, fold=True)
     assert folded.folded > 0 and len(folded.shapes) < len(raw.shapes)
     assert any(s.value == 0 and s.box[0] >= 384 for s in folded.shapes)
+
+
+def test_drill_refuses_typed_values_and_scores_by_arithmetic():
+    import pytest
+    from PIL import Image, ImageDraw
+    from apelles import drill
+    from apelles.translate import CallError
+    d = drill.new("hues", 1)
+    with pytest.raises(CallError):
+        drill.check(d, [{"do": "fill", "rect": d["swatches"][0]["rect"], "color": "#1a1a1a", "why": "w", "seen": "s"}])
+    with pytest.raises(CallError):
+        drill.check(d, [{"do": "darken", "rect": [0, 0, 10, 10], "amount": 5, "why": "w", "seen": "s"}])
+    im = Image.new("RGB", tuple(d["size"]), (128, 128, 128))
+    dr = ImageDraw.Draw(im)
+    for s in d["swatches"]:
+        g = int((s["target"] * 10 + 5) * 2.55)
+        dr.rectangle([s["rect"][0], s["rect"][1], s["rect"][2] - 1, s["rect"][3] - 1], fill=(g, g, g))
+    sc = drill.score(d, im)
+    assert sc["hits"] == 10 and sc["mean_error"] < 1

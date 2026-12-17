@@ -18,6 +18,14 @@ def main(argv=None):
     pt.add_argument("calls"); pt.add_argument("outdir")
     pt.add_argument("--size", default="512x384"); pt.add_argument("--ground", default="#ffffff")
     pt.add_argument("--grid", type=int, default=4); pt.add_argument("--painter", default="unknown"); pt.add_argument("--title", default="")
+    dr = sub.add_parser("drill", help="drills with an answer key: new, run")
+    dsub = dr.add_subparsers(dest="dcmd", required=True)
+    dn = dsub.add_parser("new", help="set up a value-scale drill: drill.json, BRIEF.md, start/")
+    dn.add_argument("outdir"); dn.add_argument("--mode", default="grays", choices=["grays", "hues"])
+    dn.add_argument("--seed", type=int, default=1)
+    drn = dsub.add_parser("run", help="check, paint and score the painter's calls")
+    drn.add_argument("drill"); drn.add_argument("calls"); drn.add_argument("outdir")
+    drn.add_argument("--painter", default="unknown")
     rp = sub.add_parser("replay", help="re-run a log and check it gives the same pixels")
     rp.add_argument("log"); rp.add_argument("outdir")
     a = ap.parse_args(argv)
@@ -36,6 +44,20 @@ def main(argv=None):
         out = session.paint(json.load(open(a.calls)), a.outdir, size=(w, h), ground=a.ground,
                             grid=a.grid, painter=a.painter, title=a.title)
         print(out)
+    elif a.cmd == "drill":
+        from . import drill
+        from pathlib import Path
+        if a.dcmd == "new":
+            d = drill.new(a.mode, a.seed)
+            o = Path(a.outdir); o.mkdir(parents=True, exist_ok=True)
+            (o / "drill.json").write_text(json.dumps(d, indent=1) + "\n")
+            (o / "BRIEF.md").write_text(drill.brief(d))
+            session.paint(drill.setup_calls(d), o / "start", size=tuple(d["size"]), ground=d["ground"],
+                          painter="drill", title="value scale start")
+            print(o / "BRIEF.md")
+        else:
+            sc = drill.run(json.load(open(a.drill)), json.load(open(a.calls)), a.outdir, painter=a.painter)
+            print(drill.render_score(sc))
     else:
         r = session.replay(a.log, a.outdir)
         print(json.dumps(r, indent=1))

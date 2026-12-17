@@ -1,0 +1,122 @@
+{
+ "drill": "value-scale",
+ "mode": "hues",
+ "seed": 1,
+ "size": [
+  640,
+  200
+ ],
+ "ground": "#808080",
+ "swatches": [
+  {
+   "name": "cadmium yellow",
+   "start": "#fdd017",
+   "target": 6,
+   "rect": [
+    4,
+    24,
+    60,
+    176
+   ]
+  },
+  {
+   "name": "yellow ochre",
+   "start": "#cc9a3a",
+   "target": 8,
+   "rect": [
+    68,
+    24,
+    124,
+    176
+   ]
+  },
+  {
+   "name": "cadmium red",
+   "start": "#e30022",
+   "target": 9,
+   "rect": [
+    132,
+    24,
+    188,
+    176
+   ]
+  },
+  {
+   "name": "alizarin crimson",
+   "start": "#a2213a",
+   "target": 7,
+   "rect": [
+    196,
+    24,
+    252,
+    176
+   ]
+  },
+  {
+   "name": "ultramarine",
+   "start": "#2a3faa",
+   "target": 5,
+   "rect": [
+    260,
+    24,
+    316,
+    176
+   ]
+  },
+  {
+   "name": "phthalo green",
+   "start": "#123f2f",
+   "target": 3,
+   "rect": [
+    324,
+    24,
+    380,
+    176
+   ]
+  },
+  {
+   "name": "sap green",
+   "start": "#507d2a",
+   "target": 0,
+   "rect": [
+    388,
+    24,
+    444,
+    176
+   ]
+  },
+  {
+   "name": "burnt sienna",
+   "start": "#e97451",
+   "target": 4,
+   "rect": [
+    452,
+    24,
+    508,
+    176
+   ]
+  },
+  {
+   "name": "dioxazine purple",
+   "start": "#5d2f86",
+   "target": 1,
+   "rect": [
+    516,
+    24,
+    572,
+    176
+   ]
+  },
+  {
+   "name": "cerulean",
+   "start": "#2a7bbf",
+   "target": 2,
+   "rect": [
+    580,
+    24,
+    636,
+    176
+   ]
+  }
+ ]
+}

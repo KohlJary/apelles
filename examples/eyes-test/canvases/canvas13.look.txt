@@ -1,0 +1,126 @@
+# Canvas 512x384
+# grid 32x24, one cell = 16x16 px. Anything smaller than a cell can't be seen here; @fovea zooms where @edge sees detail the grid can't name; expand drills into any shape.
+
+@value [0 black .. 9 white]
+99999999999999999999999999999999
+99999999999999999999999999999999
+99999999999999999999999999999999
+99999999999999999999999999999999
+99999999999999999999999999999999
+99999999999999888888889999999999
+99999877778999555555558999999999
+99999666666999555555558999999999
+99999666666999555555558999999999
+99999666666999555555558999999999
+99999666666999555555558999999999
+99999666666999555555558999999999
+99999666666999766666668999999999
+99999666666999999999999999999999
+99999666666999999999999999999999
+99999888888999999999986666666799
+99999999999999999999985555555599
+99999999999999999999985555555599
+99998888888888999999985555555599
+99998666666668999999985555555599
+99998666666668999999985555555599
+99998666666668999999985555555599
+99998777777778999999998888888899
+99999999999999999999999999999999
+
+@hue [R O Y G C B P hue, lowercase muted; K near-black, W near-white, . gray]
+oooooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooooo
+ooooooooooooooyyyyyyyyoooooooooo
+oooooyyyyyyooogggggggggooooooooo
+oooooyyyyyyooogggggggggooooooooo
+oooooyyyyyyooogggggggggooooooooo
+oooooyyyyyyooogggggggggooooooooo
+oooooyyyyyyooogggggggggooooooooo
+oooooyyyyyyooogggggggggooooooooo
+oooooyyyyyyoooggggggggyooooooooo
+oooooyyyyyyooooooooooooooooooooo
+oooooyyyyyyooooooooooooooooooooo
+oooooooooooooooooooooo........oo
+ooooooooooooooooooooooggggggggoo
+ooooooooooooooooooooooggggggggoo
+ooooyyyyyyyyyoooooooooggggggggoo
+ooooyYYYYYYYYyooooooooggggggggoo
+ooooyYYYYYYYYyooooooooggggggggoo
+ooooyYYYYYYYYyooooooooggggggggoo
+ooooyYYYYYYYYyoooooooooooooooooo
+oooooooooooooooooooooooooooooooo
+
+@edge [0 flat .. 9 hard edge]
+00000000000000000000000000000000
+00000000000000000000000000000000
+00000000000000000000000000000000
+00000000000000000000000000000000
+00000000000000000000000000000000
+00000000000000755555557000000000
+00000533335000500000005000000000
+00000300003000500000005000000000
+00000300003000500000005000000000
+00000300003000500000005000000000
+00000300003000500000005000000000
+00000300003000500000005000000000
+00000300003000755555557000000000
+00000300003000000000000000000000
+00000300003000000000000000000000
+00000533335000000000064444444600
+00000000000000000000040000000400
+00000000000000000000040000000400
+00004222222224000000040000000400
+00002000000002000000040000000400
+00002000000002000000040000000400
+00002000000002000000040000000400
+00004222222224000000064444444600
+00000000000000000000000000000000
+
+@scene [each letter is one shape: same value and hue, connected; · too small to name]
+┌────────────────────────────────┐
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaddddaaaabbbbbbbbaaaaaaaaaa│
+│aaaaaddddddaaabbbbbbbbaaaaaaaaaa│
+│aaaaaddddddaaabbbbbbbbaaaaaaaaaa│
+│aaaaaddddddaaabbbbbbbbaaaaaaaaaa│
+│aaaaaddddddaaabbbbbbbbaaaaaaaaaa│
+│aaaaaddddddaaabbbbbbbbaaaaaaaaaa│
+│aaaaaddddddaaabbbbbbbbaaaaaaaaaa│
+│aaaaaddddddaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaddddddaaaaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaacccccccaaa│
+│aaaaaaaaaaaaaaaaaaaaaaccccccccaa│
+│aaaaaaaaaaaaaaaaaaaaaaccccccccaa│
+│aaaaffffffffffaaaaaaaaccccccccaa│
+│aaaafeeeeeeeehaaaaaaaaccccccccaa│
+│aaaafeeeeeeeehaaaaaaaaccccccccaa│
+│aaaafeeeeeeeehaaaaaaaaccccccccaa│
+│aaaafgggggggghaaaaaaaaaaaaaaaaaa│
+│aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa│
+└────────────────────────────────┘
+
+## Shapes (geometry only: what they depict is the painter's call)
+a: value 9 | #ece8e0 orange (muted) | box [0, 0, 512, 384] | 72% of canvas | touches b c d f g h
+b: value 5 | #668d6b green (muted) | box [224, 96, 352, 208] | 7% of canvas | touches a
+c: value 5 | #808c81 green (muted) | box [352, 240, 480, 352] | 7% of canvas | touches a
+d: value 6 | #a39f86 yellow (muted) | box [80, 96, 176, 240] | 7% of canvas | touches a
+e: value 6 | #b9af64 yellow | box [80, 304, 208, 352] | 3% of canvas | touches f g h
+f: value 8 | #ddd7bc yellow (muted) | box [64, 288, 224, 368] | 2% of canvas | touches a e g h
+g: value 7 | #c6bd83 yellow | box [80, 352, 208, 368] | 1% of canvas | touches a e f h
+h: value 8 | #e3deca yellow (muted) | box [208, 304, 224, 368] | 1% of canvas | touches a e f g
+
+@alerts
+- no darks: the lowest value anywhere is 5 (nothing at 0-1)
+- narrow value range: 5-9
+- a and f touch at value 9 vs 8: from a distance they read as one shape
+- e and g touch at value 6 vs 7: from a distance they read as one shape
+- f and g touch at value 8 vs 7: from a distance they read as one shape
+# 14 boundary sliver(s) folded into a neighbor: blends of two sides of an edge, not shapes
