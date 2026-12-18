@@ -1,0 +1,75 @@
+{
+ "note": "A shelf to choose from, not a syllabus: which masters a painter copies, and in what order, is the painter's call (docs/syllabus.md, step 7). Public domain only.",
+ "masters": [
+  {
+   "file": "rembrandt-aristotle.jpg",
+   "work": "Rembrandt (Rembrandt van Rijn), Aristotle with a Bust of Homer, 1653",
+   "medium": "Oil on canvas",
+   "for": "chiaroscuro: a few lights in a field of dark; value massing",
+   "source": "The Metropolitan Museum of Art, Open Access",
+   "object_id": 437394,
+   "accession": "61.198",
+   "credit": "Purchase, special contributions and funds given or bequeathed by friends of the Museum, 1961",
+   "object_url": "https://www.metmuseum.org/art/collection/search/437394",
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP-30758-001.jpg",
+   "license": "CC0 1.0 (Met Open Access: isPublicDomain true)",
+   "stored_as": "downscaled to 1138x1200 (longest side 1200 px), JPEG q88; otherwise unedited"
+  },
+  {
+   "file": "vermeer-water-pitcher.jpg",
+   "work": "Johannes Vermeer, Young Woman with a Water Pitcher, ca. 1662",
+   "medium": "Oil on canvas",
+   "for": "one window light across a figure; soft value steps and lost edges",
+   "source": "The Metropolitan Museum of Art, Open Access",
+   "object_id": 437881,
+   "accession": "89.15.21",
+   "credit": "Marquand Collection, Gift of Henry G. Marquand, 1889",
+   "object_url": "https://www.metmuseum.org/art/collection/search/437881",
+   "image_url": "https://images.metmuseum.org/CRDImages/ep/original/DP353257.jpg",
+   "license": "CC0 1.0 (Met Open Access: isPublicDomain true)",
+   "stored_as": "downscaled to 1067x1200 (longest side 1200 px), JPEG q88; otherwise unedited"
+  },
+  {
+   "file": "hokusai-great-wave.jpg",
+   "work": "Katsushika Hokusai, Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei), ca. 1830–32",
+   "medium": "Woodblock print; ink and color on paper",
+   "for": "a woodblock print in flat shapes; notan, the kind Dow taught from",
+   "source": "The Metropolitan Museum of Art, Open Access",
+   "object_id": 45434,
+   "accession": "JP1847",
+   "credit": "H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929",
+   "object_url": "https://www.metmuseum.org/art/collection/search/45434",
+   "image_url": "https://images.metmuseum.org/CRDImages/as/original/DP130155.jpg",
+   "license": "CC0 1.0 (Met Open Access: isPublicDomain true)",
+   "stored_as": "downscaled to 1200x807 (longest side 1200 px), JPEG q88; otherwise unedited"
+  },
+  {
+   "file": "sargent-madame-x.jpg",
+   "work": "John Singer Sargent, Madame X (Virginie Amélie Avegno Gautreau), 1883–84",
+   "medium": "Oil on canvas",
+   "for": "a dark silhouette against a middle ground; a two-value read",
+   "source": "The Metropolitan Museum of Art, Open Access",
+   "object_id": 12127,
+   "accession": "16.53",
+   "credit": "Arthur Hoppock Hearn Fund, 1916",
+   "object_url": "https://www.metmuseum.org/art/collection/search/12127",
+   "image_url": "https://images.metmuseum.org/CRDImages/ad/original/DP-29006-001.jpg",
+   "license": "CC0 1.0 (Met Open Access: isPublicDomain true)",
+   "stored_as": "downscaled to 701x1200 (longest side 1200 px), JPEG q88; otherwise unedited"
+  },
+  {
+   "file": "homer-gulf-stream.jpg",
+   "work": "Winslow Homer, The Gulf Stream, 1899; reworked by 1906",
+   "medium": "Oil on canvas",
+   "for": "large masses of sea and sky; focal point and directional edges",
+   "source": "The Metropolitan Museum of Art, Open Access",
+   "object_id": 11122,
+   "accession": "06.1234",
+   "credit": "Catharine Lorillard Wolfe Collection, Wolfe Fund, 1906",
+   "object_url": "https://www.metmuseum.org/art/collection/search/11122",
+   "image_url": "https://images.metmuseum.org/CRDImages/ad/original/DP-20821-001.jpg",
+   "license": "CC0 1.0 (Met Open Access: isPublicDomain true)",
+   "stored_as": "downscaled to 1200x740 (longest side 1200 px), JPEG q88; otherwise unedited"
+  }
+ ]
+}

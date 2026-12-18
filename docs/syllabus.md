@@ -17,7 +17,7 @@ Bet 4 (docs/bet4-prereg.md) is the test of that.
 | 4 | notan, 2 then 3 values (after Arthur Wesley Dow, *Composition*, 1899) | composition is the arrangement of dark masses | her masses vs the master's, thresholded: how much of each dark mass she covers | next |
 | 5 | edges | lost and found: soften this edge, keep that one hard | @edge at exactly those boundaries | next |
 | 6 | focal point | put the eye where you say it goes | where the strongest value contrast, the hardest edge and the most saturation actually sit | next |
-| 7 | master copies (museum open access only) | everything at once, from someone who solved it | copy vs reference, as in 3 | after 3 |
+| 7 | master copies (museum open access only) | everything at once, from someone who solved it | copy vs reference, as in 3 | after 3; a shelf of five Met CC0 works is stored (`references/masters/`, provenance in `masters.json`), and which she copies is hers |
 | 8 | her own work | — | no key: crit on her reasons, and bet 4 | hers |
 
 The rule for every drill: the painter sees references only through cortex, never their pixels or
