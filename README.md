@@ -12,10 +12,12 @@ The same shape as the house's music stack:
 
 ## Why this exists
 
-On December 1, 2026, GIMP changed its contribution rules: no generative-AI content in any of its
-repositories, and every merge request now carries a checkbox declaring "only human created works."
-The README line: "GIMP is a project for humans by humans." The commit gave the reason: "You don't
-even bother writing, why should we bother reading?"
+GIMP doesn't take generative-AI content in any of its repositories, and every merge request carries
+a checkbox declaring "only human created works." On October 1, 2026, the README got a
+[warning saying so](https://gitlab.gnome.org/GNOME/gimp/-/commit/04e7f69d77), and it ended: "GIMP is
+a project for humans by humans." On December 1 it
+[added AI-written bug reports](https://gitlab.gnome.org/GNOME/gimp/-/commit/75be47e81d), and that
+commit gave the reason: "You don't even bother writing, why should we bother reading?"
 
 That reason is fair. Bot noise and credit farming are real, and nobody should have to read slop.
 But the rule checks *what made the work*, and the reason is about *whether anyone bothered*.
