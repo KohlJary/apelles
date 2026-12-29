@@ -1,4 +1,4 @@
-"""apelles look IMG | apelles paint CALLS.json OUTDIR | apelles replay LOG OUTDIR"""
+"""apelles look IMG | apelles ask IMG WORDS | apelles paint CALLS.json OUTDIR | apelles replay LOG OUTDIR"""
 import argparse, json, sys
 from .read import describe, render_text, render_map
 from . import session
@@ -14,6 +14,13 @@ def main(argv=None):
     lk.add_argument("--expand", help="drill into one shape by its letter")
     lk.add_argument("--cols", type=int, default=32); lk.add_argument("--rows", type=int, default=24)
     lk.add_argument("--channels", default="value,hue,edge,scene")
+    from .ask import __doc__ as ask_doc
+    ak = sub.add_parser("ask", help="a closer look at one thing, asked for in words", description=ask_doc,
+                        formatter_class=argparse.RawDescriptionHelpFormatter)
+    ak.add_argument("image"); ak.add_argument("words", nargs="*", help="what to look at, `;` between them (default: stdin)")
+    ak.add_argument("--since", help="an earlier image: keeps shape letters stable")
+    ak.add_argument("--names", help="a JSON file that remembers names given with `call e the crown`")
+    ak.add_argument("--cols", type=int, default=32); ak.add_argument("--rows", type=int, default=24)
     pt = sub.add_parser("paint", help="paint a JSON list of calls")
     pt.add_argument("calls"); pt.add_argument("outdir")
     pt.add_argument("--size", default="512x384"); pt.add_argument("--ground", default="#ffffff")
@@ -39,6 +46,13 @@ def main(argv=None):
             rd = cortex.perceive(a.image, a.cols, a.rows, previous=prev, fold=True)
             print(cortex.expand(a.image, a.expand, rd) if a.expand else
                   cortex.render(rd, tuple(a.channels.split(",")), previous=prev))
+    elif a.cmd == "ask":
+        from . import cortex
+        from .ask import answer
+        prev = cortex.perceive(a.since, a.cols, a.rows, fold=True) if a.since else None
+        text, bad = answer(a.image, " ".join(a.words) or sys.stdin.read(), a.cols, a.rows, prev, a.names)
+        print(text)
+        return 1 if bad else 0
     elif a.cmd == "paint":
         w, h = (int(n) for n in a.size.lower().split("x"))
         out = session.paint(json.load(open(a.calls)), a.outdir, size=(w, h), ground=a.ground,

@@ -37,6 +37,7 @@ Named for the painter whose motto was *nulla dies sine linea*: not a day without
 
 ```
 apelles look canvas.png [--since earlier.png] [--expand c]   # what the painter sees
+apelles ask canvas.png 'call d the crown; edge between the crown and b'   # a closer look, in words
 apelles paint calls.json out/      # paint; out/painting.png, out/frames/, out/log.jsonl
 apelles replay out/log.jsonl again/   # same calls, same pixels, or it says which step drifted
 ```
@@ -69,6 +70,9 @@ text-native perception stack, and `apelles look` implements every layer of it:
   their letters from frame to frame, like the stable slugs in Ophanic's social-memory spec.
 - **Drill-down.** `--expand c` looks at one shape at a finer grid, so detail costs nothing until
   the painter pays attention to it.
+- **Asking.** `apelles ask` is drill-down in words. The painter says what it wants a better look at,
+  and fixed code goes and measures it: `look closer at the top of e`, `edge between d and b`,
+  `around g`, `call d the crown`. The painter does the wondering and the code does the looking.
 - **A fovea.** The overview can't name anything smaller than a cell, so the eyes look where it
   couldn't: they zoom on those spots and on small shapes, at a quarter of the cell size. On known
   canvases, the smallest square found every time went from 48 px to 6 px. Edge slivers, which are
